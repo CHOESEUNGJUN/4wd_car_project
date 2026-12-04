@@ -1,6 +1,6 @@
 # PWM 과 타이머 : 122.5Hz 는 어떻게 나오고, 왜 Timer1 인가
 
-> English : [PWM.en.md](PWM.en.md) · 짧은 요약은 README [2-1](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/README.md#2-1-저주파는-왜-핀을-바꾸나), [5-1](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/README.md#5-1-모터--고주파-pwm-버전-c--저주파-pwm-버전-e)
+> English : [PWM.en.md](PWM.en.md) · 짧은 요약은 README [2-1](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/README.md#2-1-저주파는-왜-핀을-바꾸나), [5-1](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/README.md#5-1-모터--고주파-pwm-버전-c--저주파-pwm-버전-e) · **실측 확인 : [REPORT_20261205.md](REPORT_20261205.md)** (로직 애널라이저)
 
 **한 줄 요약** : 아두이노는 칩 안의 **타이머 카운터**로 PWM 을 만든다. 주파수는 `16,000,000 ÷ 분주 ÷ 한 주기 칸 수` 로 정해지고, 듀티는 코드의 `analogWrite` 값으로 정해진다. 우리 차는 **Timer1 을 삼각파·분주 256** 으로 바꿔 **122.5Hz** 를 쓴다. Timer0 은 `millis()`·`delay()` 시계라서 건드리면 안 된다.
 
@@ -197,3 +197,13 @@ Simulink 스코프 결과 (노랑 = 카운트, 파랑 = PWM 출력, 20ms) :
 듀티 = analogWrite 값 ÷ 255   (PID 가 매번 정함)
 우리 차 : Timer1, 삼각파, 분주 256 → 62,500 ÷ 510 = 122.5Hz, 한 주기 8.16ms
 ```
+
+## 8. 실측으로 확인 (2026-12-05)
+
+Arduino 에서 같은 두 설정(976.6Hz 톱니파, 122.5Hz 삼각파)을 값 30·60·90·120·130 으로 동시에 내보내고 Saleae Logic16 (16MHz) 으로 쟀다. 자세한 측정 환경·표·그래프 : **[REPORT_20261205.md](REPORT_20261205.md)**.
+
+![실측 파형 : 위 122.5Hz, 아래 976.6Hz](img/measure/measure_waveform.png)
+
+- 듀티 10개 모두 이 문서의 식(삼각파 값 ÷ 255, 톱니파 (값 + 1) ÷ 256)과 **±0.0004%p 안**에서 같다.
+- 같은 값에서 한 번 켜지는 시간이 **7.7\~7.9배** (값 30 : 0.961ms vs 0.124ms). 3장의 "같은 듀티, 다른 켜진 시간" 이 실제 신호에서 그대로 나온다.
+- 잰 파형을 3장과 같은 RL 모델에 넣으면 3장 표와 같은 전류가 나온다 (값 30 : 평균 0.05A vs 0.13A, 순간 34% vs 96%). 코일 전류 자체는 아직 재지 않았다.

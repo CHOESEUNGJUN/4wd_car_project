@@ -164,6 +164,7 @@
 | 펌웨어 코드 해설 | [REQUIREMENTS.md 부록](docs/REQUIREMENTS.md) |
 | 요구사항별 구현 | [REQUIREMENTS.md](docs/REQUIREMENTS.md) |
 | 최종 보고서 | [REPORT_20261116.md](docs/REPORT_20261116.md) |
+| PWM 실측 (로직 애널라이저) | [REPORT_20261205.md](docs/REPORT_20261205.md) |
 | 사진·영상 | [GALLERY.md](docs/GALLERY.md) |
 | 완성 릴리스 | [4wd-car ESP32 Car Control V1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-esp32-car-control-v1.0) |
 

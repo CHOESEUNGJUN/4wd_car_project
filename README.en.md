@@ -165,6 +165,7 @@ Version D only adds handling of the signal letters `x v n` to versions C/E (the 
 | Firmware walkthrough | [REQUIREMENTS.en.md appendix](docs/REQUIREMENTS.en.md) |
 | Requirements | [REQUIREMENTS.en.md](docs/REQUIREMENTS.en.md) |
 | Final report | [REPORT_20261116.en.md](docs/REPORT_20261116.en.md) |
+| PWM measurement (logic analyzer) | [REPORT_20261205.en.md](docs/REPORT_20261205.en.md) |
 | Photos and videos | [GALLERY.en.md](docs/GALLERY.en.md) |
 | Release | [4wd-car ESP32 Car Control V1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-esp32-car-control-v1.0) |
 
