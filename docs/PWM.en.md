@@ -1,6 +1,6 @@
 # PWM and timers: where 122.5 Hz comes from, and why Timer1
 
-> 한국어 : [PWM.md](PWM.md) · Short version in README [2-1](../README.en.md#2-1-why-low-frequency-moves-the-pins), [5-1](../README.en.md#5-1-motors-high-frequency-pwm-version-c--low-frequency-pwm-version-e)
+> 한국어 : [PWM.md](PWM.md) · Short version in README [2-1](../README.en.md#2-1-why-low-frequency-moves-the-pins), [5-1](../README.en.md#5-1-motors-high-frequency-pwm-version-c--low-frequency-pwm-version-e) · **Measured: [REPORT_20261205.en.md](REPORT_20261205.en.md)** (logic analyzer)
 
 **In one line**: the Arduino makes PWM with a **timer counter** inside the chip. The frequency is `16,000,000 ÷ prescaler ÷ steps per period`, and the duty is the `analogWrite` value from the code. Our car sets **Timer1 to triangle, prescaler 256** for **122.5 Hz**. Timer0 runs `millis()` and `delay()`, so it must not be changed.
 
@@ -198,3 +198,13 @@ steps per period: sawtooth = TOP + 1 = 256,  triangle = 2 × TOP = 510   (8-bit,
 duty = analogWrite value ÷ 255   (set by the PID every cycle)
 our car: Timer1, triangle, prescaler 256 → 62,500 ÷ 510 = 122.5 Hz, period 8.16 ms
 ```
+
+## 8. Confirmed by measurement (2026-12-05)
+
+The same two settings (976.6 Hz sawtooth, 122.5 Hz triangle) were driven from an Arduino at values 30 · 60 · 90 · 120 · 130 at once and measured with a Saleae Logic16 (16 MHz). Full setup, tables and graphs: **[REPORT_20261205.en.md](REPORT_20261205.en.md)**.
+
+![Measured waveform: top 122.5 Hz, bottom 976.6 Hz](img/measure/measure_waveform.en.png)
+
+- All 10 duties match this document's formulas (triangle value ÷ 255, sawtooth (value + 1) ÷ 256) **within ±0.0004 %p**.
+- At the same value the on-time per pulse is **7.7–7.9×** longer (30: 0.961 ms vs 0.124 ms). The "same duty, different on-time" of section 3 shows up as-is in the real signal.
+- Feeding the measured waveform into the same RL model as section 3 gives the same currents as the section 3 table (30: mean 0.05 A vs 0.13 A, peak 34% vs 96%). The coil current itself has not been measured yet.
