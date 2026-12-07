@@ -153,7 +153,7 @@ flowchart TD
 
 ### 2-5. 흐름도 : ESP32-CAM `loop()` (사진 한 장마다, 약 48ms)
 
-펌웨어 : [`esp32cam_line.ino`](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino) (브랜치 `extra/esp32cam`). ①→②→③ 순서로 읽는다. 블루투스 연결(`btTask`), 웹 서버, SD 기록(`recTask`)은 `loop()` 와 따로 도는 작업이라 맨 오른쪽에 따로 적었다.
+펌웨어 : [`esp32cam_line.ino`](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino) (브랜치 `extra/esp32cam`). ①→②→③ 순서로 읽는다.
 
 ```mermaid
 flowchart LR
@@ -183,14 +183,16 @@ flowchart LR
     M -- 예 --> RS[스스로 재시작] --> E([끝 → 다음 사진])
     M -- 아니오 --> E
   end
-  subgraph C4["따로 도는 작업"]
-    direction TB
-    BT["btTask<br>메모리 확인 → 블루투스 시작<br>와이파이 우선<br>끊기면 5초마다 다시 연결"]
-    WEB["웹 서버<br>화면·설정<br>웹소켓 조종 글자 → 차"]
-    REC["recTask<br>기록할 때만 SD 에<br>영상 + 로그"]
-  end
   C1 --> C2 --> C3
 ```
+
+`loop()` 와 따로 도는 작업 :
+
+| 작업 | 하는 일 |
+|---|---|
+| `btTask` | 남은 메모리 확인 → 블루투스 시작 → 와이파이 우선 → 끊기면 5초마다 다시 연결 |
+| 웹 서버 | 웹 화면·설정, 웹소켓으로 받은 조종 글자 → 차 |
+| `recTask` | 기록할 때만 SD 에 영상 + 로그 |
 
 ### 2-6. 흐름도 : `detectSignal()` (신호 판단)
 
