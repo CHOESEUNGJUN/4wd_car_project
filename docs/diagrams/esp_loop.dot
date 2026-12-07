@@ -1,0 +1,47 @@
+// ESP32-CAM loop() 흐름도. 다시 그리기 : dot -Tpng -Gdpi=180 esp_loop.dot -o ../img/esp_loop.png
+digraph G {
+  graph [rankdir=TB, newrank=true, nodesep=0.35, ranksep=0.32, fontname="Apple SD Gothic Neo", fontsize=15, bgcolor=white, pad=0.25];
+  node  [fontname="Apple SD Gothic Neo", fontsize=12, shape=box, style="rounded,filled", fillcolor="#EEF3FB", color="#5B7DB1", penwidth=1.2, margin="0.14,0.07"];
+  edge  [fontname="Apple SD Gothic Neo", fontsize=11, color="#555555", arrowsize=0.7];
+  node [width=2.3];
+
+  subgraph cluster1 { label="① 사진 받기 · 판단 · 화면"; style="rounded"; color="#BBBBBB"; fontcolor="#333333";
+    S  [label="loop 시작", shape=box, style="rounded,filled", fillcolor="#DDE8D5", color="#6A9A4F"];
+    G  [label="사진 받기\nesp_camera_fb_get()\n160×120"];
+    D  [label="detectSignal()\n색 판단 · 신호 확정 (2-6)", fillcolor="#FFF2CC", color="#C9A227"];
+    V  [label="웹 화면\n열림?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=1.6];
+    VS [label="HSV 영상을\n웹소켓으로"];
+    P  [label="0.2초 지남\n또는 신호 바뀜?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=1.9];
+    PS [label="pushStatus()\n화면에 신호·차 상태"];
+    A1 [label="A", shape=circle, style=filled, fillcolor="#444444", fontcolor=white, width=0.35, fixedsize=true];
+    S -> G -> D -> V;
+    V -> VS [label=" 예"];  V -> P [label=" 아니오"];  VS -> P;
+    P -> PS [label=" 예"];  P -> A1 [label=" 아니오"]; PS -> A1;
+  }
+  subgraph cluster2 { label="② 연결 신호 · 정지 표지판 · 보낼 글자"; style="rounded"; color="#BBBBBB"; fontcolor="#333333";
+    A2 [label="A", shape=circle, style=filled, fillcolor="#444444", fontcolor=white, width=0.35, fixedsize=true];
+    H  [label="화면 열림 +\n0.6초 지남?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=1.9];
+    HB [label="차에 h\n(연결 신호)"];
+    T  [label="정지 표지판을\n처음 봄?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=1.9];
+    TS [label="3초 정지 시작\n그 뒤 5초는 표지판 무시"];
+    W  [label="보낼 글자 정하기\n빨간불 · 표지판 3초 안 → x\n노랑 → v   초록 · 없음 → n", fillcolor="#FFF2CC", color="#C9A227"];
+    B1 [label="B", shape=circle, style=filled, fillcolor="#444444", fontcolor=white, width=0.35, fixedsize=true];
+    A2 -> H;
+    H -> HB [label=" 예"];  H -> T [label=" 아니오"];  HB -> T;
+    T -> TS [label=" 예"];  T -> W [label=" 아니오"];  TS -> W;
+    W -> B1;
+  }
+  subgraph cluster3 { label="③ 차에 보내기 · 안전장치"; style="rounded"; color="#BBBBBB"; fontcolor="#333333";
+    B2 [label="B", shape=circle, style=filled, fillcolor="#444444", fontcolor=white, width=0.35, fixedsize=true];
+    BB [label="블루투스 연결 +\n글자 바뀜 또는\n0.2초 지남?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=2.1];
+    BS [label="btSend()\n블루투스로 차에 x / v / n", fillcolor="#FFF2CC", color="#C9A227"];
+    M  [label="남은 내부 메모리\n8KB 미만 5초?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=2.0];
+    RS [label="스스로 재시작", fillcolor="#F8D7D7", color="#B85450"];
+    E  [label="다음 사진 (loop 처음)", fillcolor="#DDE8D5", color="#6A9A4F"];
+    B2 -> BB;
+    BB -> BS [label=" 예"];  BB -> M [label=" 아니오"];  BS -> M;
+    M -> RS [label=" 예"];  M -> E [label=" 아니오"];
+  }
+  { rank=same; S; A2; B2; }
+  S -> A2 -> B2 [style=invis];
+}

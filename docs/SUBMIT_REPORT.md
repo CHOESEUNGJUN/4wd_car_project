@@ -155,36 +155,9 @@ flowchart TD
 
 펌웨어 : [`esp32cam_line.ino`](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino) (브랜치 `extra/esp32cam`). ①→②→③ 순서로 읽는다.
 
-```mermaid
-flowchart LR
-  subgraph C1["① 사진 받기 · 판단 · 화면"]
-    direction TB
-    S([loop 시작]) --> G["esp_camera_fb_get()<br>사진 받기 160×120"]
-    G --> D["detectSignal()<br>색 판단·신호 확정 (2-6)"]
-    D --> V{"웹 화면<br>열려 있나?"}
-    V -- 예 --> VS["HSV 영상을<br>웹소켓으로"] --> P
-    V -- 아니오 --> P{"0.2초 지남 또는<br>신호 바뀜?"}
-    P -- 예 --> PS["pushStatus()<br>화면에 신호·차 상태"] --> J1(( ))
-    P -- 아니오 --> J1
-  end
-  subgraph C2["② 연결 신호 · 정지 표지판"]
-    direction TB
-    H{"화면 열림 +<br>0.6초 지남?"}
-    H -- 예 --> HB["차에 h<br>(연결 신호)"] --> T
-    H -- 아니오 --> T{"정지 표지판을<br>처음 봄?"}
-    T -- 예 --> TS["3초 정지 시작<br>그 뒤 5초 무시"] --> W
-    T -- 아니오 --> W["보낼 글자 정하기<br>빨간불·표지판 3초 → x<br>노랑 → v<br>초록·없음 → n"]
-  end
-  subgraph C3["③ 차에 보내기 · 안전장치"]
-    direction TB
-    B{"블루투스 연결 +<br>글자 바뀜 또는<br>0.2초 지남?"}
-    B -- 예 --> BS["btSend()<br>블루투스로 차에"] --> M
-    B -- 아니오 --> M{"남은 내부 메모리<br>8KB 미만 5초?"}
-    M -- 예 --> RS[스스로 재시작] --> E([끝 → 다음 사진])
-    M -- 아니오 --> E
-  end
-  C1 --> C2 --> C3
-```
+![ESP32-CAM loop() 흐름도 : ① 사진 받기·판단·화면 → ② 연결 신호·정지 표지판·보낼 글자 → ③ 차에 보내기·안전장치](img/esp_loop.png)
+
+<sub>A, B 는 다음 칸으로 이어지는 연결 표시. 그림 원본 : [`diagrams/esp_loop.dot`](diagrams/esp_loop.dot) (Graphviz)</sub>
 
 `loop()` 와 따로 도는 작업 :
 
@@ -196,30 +169,9 @@ flowchart LR
 
 ### 2-6. 흐름도 : `detectSignal()` (신호 판단)
 
-```mermaid
-flowchart LR
-  subgraph D1["① 색 세기 · 빨강 덩어리 모양"]
-    direction TB
-    S([detectSignal]) --> L["칸마다 색 종류표 조회<br>RGB565 → 빨강·초록·노랑·흰색·없음<br>(표는 켤 때 HSV 로 한 번)"]
-    L --> C["색별 칸 수 세기<br>빨강은 줄·칸 위치도 기록"]
-    C --> R{"빨강 > 160칸 ?"}
-    R -- 예 --> BX["빨강 덩어리 네모<br>3칸 미만 줄·칸은 점으로 빼고<br>양 끝 3% 자르기"]
-    BX --> FW["채움 = 네모 안 빨강 %<br>흰색 = 가운데 60% 흰색 %"] --> J
-    R -- 아니오 --> J["가장 많은 색<br>(160칸 넘는 것)"]
-  end
-  subgraph D2["② 신호 고르기 · 확정"]
-    direction TB
-    K{"빨강이<br>가장 많음?"}
-    K -- 예 --> SG{"채움 < 80% 이고<br>흰색 ≥ 4% ?"}
-    SG -- 예 --> N4[후보 = 정지 표지판]
-    SG -- 아니오 --> N1[후보 = 빨간불]
-    K -- 아니오 --> N2["후보 = 초록 / 노랑 / 없음"]
-    N4 & N1 & N2 --> F{"같은 후보 연속<br>빨간불 2장<br>나머지 3장?"}
-    F -- 예 --> OK[신호 확정] --> E([return])
-    F -- 아니오 --> E
-  end
-  D1 --> D2
-```
+<p align="center"><img src="img/esp_detect.png" width="70%" alt="detectSignal() 흐름도 : ① 색 세기·빨강 덩어리 모양 → ② 신호 고르기·확정"></p>
+
+<sub>그림 원본 : [`diagrams/esp_detect.dot`](diagrams/esp_detect.dot) (Graphviz)</sub>
 
 - 빨간불만 **2장**으로 확정 : 서는 쪽은 빨라야 안전. 초록·노랑·없음은 **3장** : 잘못 출발하지 않게.
 - 색 판단 이유 (RGB → HSV) : 4장 T5. 표지판 가르기 실측 (표지판 채움 46\~73%·흰색 7\~29%, 빨간불 채움 91\~99%·흰색 0%) : [11-16 보고서 3장](REPORT_20261116.md#3-인지-속도와-색-판단).
