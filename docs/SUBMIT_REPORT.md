@@ -198,7 +198,7 @@ flowchart TD
 
 ### 2-8. 흐름도 : 안드로이드 앱 (HC-06)
 
-앱 : [`MainActivity.kt`](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt). 네 칸은 따로 움직인다 : ① 연결은 한 번, ② 는 버튼을 누를 때마다, ③ 은 0.2초마다, ④ 는 차에서 글자가 올 때마다.
+앱 : [`MainActivity.kt`](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt) (줄 번호는 main 브랜치 기준). 네 칸은 따로 움직인다 : ① 연결은 한 번, ② 는 버튼을 누를 때마다, ③ 은 0.2초마다, ④ 는 차에서 글자가 올 때마다.
 
 ![안드로이드 앱 흐름도 : ① 기기 찾기·연결, ② 버튼 누를 때, ③ 0.2초마다, ④ 차 상태 받기](img/app_android.png)
 
@@ -209,18 +209,18 @@ flowchart TD
 
 | 그림의 칸 | 코드 | 줄 | 설정값 |
 |---|---|---|---|
-| 앱 시작, 0.2초 반복 시작 | `onCreate()` | [104](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L104) |  |
-| 기기 찾기 (권한·블루투스 확인, 주변 기기) | `scan()` | [237](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L237) | 약 12초 |
-| 목록 (HC- ★ 맨 위, 신호 센 순) | `showList()` | [263](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L263) |  |
-| SPP 연결, 연결 직후 m | `connect()` | [290](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L290) | UUID 00001101 (SPP), 첫 m [308](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L308) |
-| 방향 버튼 누름 | `key()` | [206](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L206) |  |
-| 버튼 뗌 · 앱이 뒤로 감 → s 두 번 | `release()`, `onPause()` | [223](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L223) |  |
-| 모드 버튼 (자동은 확인 창) | `modeBtn` | [124](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L124) | 안전 지연 표시 500ms |
-| 0.2초마다 : 같은 글자 다시, 0.6초마다 h | `repeat` | [74](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L74) | 200ms, h 는 3번째마다 |
-| 원격 제어 가능 판단 (배너·버튼) | `updateLink()` | [188](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L188) | `LINK_TIMEOUT_MS` 5000 |
-| 한 글자 받기 | `onByte()` | [327](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L327) | 64자 넘으면 비움 |
-| 상태 줄 해석·화면 표시 | `onLine()` | [343](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L343) | "ag,23,010,LINE,오차,보정" |
-| 글자 보내기 | `send()` | [231](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L231) |  |
+| 앱 시작, 0.2초 반복 시작 | `onCreate()` | [104](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L104) |  |
+| 기기 찾기 (권한·블루투스 확인, 주변 기기) | `scan()` | [237](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L237) | 약 12초 |
+| 목록 (HC- ★ 맨 위, 신호 센 순) | `showList()` | [263](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L263) |  |
+| SPP 연결, 연결 직후 m | `connect()` | [290](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L290) | UUID 00001101 (SPP), 첫 m [308](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L308) |
+| 방향 버튼 누름 | `key()` | [206](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L206) |  |
+| 버튼 뗌 · 앱이 뒤로 감 → s 두 번 | `release()`, `onPause()` | [223](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L223) |  |
+| 모드 버튼 (자동은 확인 창) | `modeBtn` | [124](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L124) | 안전 지연 표시 500ms |
+| 0.2초마다 : 같은 글자 다시, 0.6초마다 h | `repeat` | [74](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L74) | 200ms, h 는 3번째마다 |
+| 원격 제어 가능 판단 (배너·버튼) | `updateLink()` | [188](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L188) | `LINK_TIMEOUT_MS` 5000 |
+| 한 글자 받기 | `onByte()` | [327](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L327) | 64자 넘으면 비움 |
+| 상태 줄 해석·화면 표시 | `onLine()` | [343](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L343) | "ag,23,010,LINE,오차,보정" |
+| 글자 보내기 | `send()` | [231](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/main/apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L231) |  |
 
 ---
 
