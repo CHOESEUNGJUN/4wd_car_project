@@ -105,7 +105,7 @@ while (BT.available()) {
   }
 }
 ```
-Car → app: one status line every 0.2 s (`ag,23,010,LINE` = mode, action, distance, sensors, stage). Full letter protocol: [`PROTOCOL.md`](../PROTOCOL.md).
+Car → app: one status line every 0.2 s (`ag,23,010,LINE` = mode, action, distance, sensors, stage). Full letter protocol: [`PROTOCOL.en.md`](../PROTOCOL.en.md).
 
 ---
 

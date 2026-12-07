@@ -1,6 +1,9 @@
 # 4wd-car 2팀 굴노 통신 프로토콜 v2.0
 
+> English : [PROTOCOL.en.md](PROTOCOL.en.md)
+
 차(Arduino), 조종 앱(안드로이드 / 아이폰·맥 / 웹), ESP32-CAM, 브라우저 사이에 주고받는 글자·줄·주소와 시간 규칙.
+
 **앱·스케치·펌웨어를 고치기 전에 이 문서를 먼저 바꾸고 팀원 합의를 받는다** (7장).
 
 > 값은 모두 코드에서 옮겼다 (2026-12-07 기준). 차 = 버전 E [`motor_control_low_frequency.ino`](arduino/motor_control_low_frequency/motor_control_low_frequency.ino) · 버전 C [`team2_bt_pid.ino`](arduino/team2_bt_pid/team2_bt_pid.ino) · 버전 D (카메라판, 브랜치 `extra/esp32cam`). 앱 = [`apps/`](apps/). ESP32-CAM = [`esp32cam_line.ino`](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino) (브랜치 `extra/esp32cam`).

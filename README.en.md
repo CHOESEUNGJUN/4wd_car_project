@@ -58,7 +58,7 @@
 | Folders | **`arduino/`** = uploaded to the UNO (car) with the Arduino IDE: **default = version D + low frequency `motor_control_low_frequency_cam`** (used in the 2026-11-18 driving test), version D with the original wiring `team2_bt_cam`, without the camera version E `motor_control_low_frequency` or version C `team2_bt_pid`, diagnostics `diag` · **`esp32/`** = uploaded to the ESP32-CAM with PlatformIO · **`apps/`** = Gulno apps (iPhone and Android both have traffic-light / stop-sign screens; Android also has a camera screen) |
 | Camera code | [`esp32/esp32cam_line/`](esp32/esp32cam_line) (`esp32cam_line.ino`, web page `page.h`, build settings `platformio.ini`) |
 | Docs | [`docs/CAMERA.md`](docs/CAMERA.md) (Korean): handling, structure, signals, wiring (5V external power), upload, Wi-Fi (printer-style setup), web page, speed and memory, mounting, troubleshooting, SD recording |
-| Command table | [`PROTOCOL.md`](PROTOCOL.md) (`x v n` are version D only) |
+| Command table | [`PROTOCOL.en.md`](PROTOCOL.en.md) (`x v n` are version D only) |
 | Reports | [`docs/REPORT_20261116.en.md`](docs/REPORT_20261116.en.md) (11-12 → 11-16, English) · [`docs/REPORT_20261111.md`](docs/REPORT_20261111.md) (Korean) |
 | Next steps | [`docs/NEXT.md`](docs/NEXT.md) on `main` (checklist, Korean) |
 | Upload | **Not from the Arduino IDE** (its prebuilt libraries run out of memory once Bluetooth turns on). Flash the finished firmware (`.bin`) with Chrome or esptool, or build with PlatformIO → **[ESP32 flashing guide (Windows · Linux · macOS)](docs/ESP32_UPLOAD.en.md)**  The car is uploaded from the Arduino IDE (default `motor_control_low_frequency_cam`) |
