@@ -17,7 +17,7 @@
 | 제출 항목 (배점) | 장 |
 |---|---|
 | 요구사항 달성 및 시연 (1) | [1장](#1-요구사항-달성-및-시연) |
-| 설계와 구현 설명 : 구성도·흐름도·코드 일치 (2) | [2장](#2-설계와-구현) |
+| 설계와 구현 설명 : 구성도·흐름도·코드 일치 (2) | [2장](#2-설계와-구현) (차 2-1\~2-4, ESP32-CAM 2-5\~2-7) |
 | 테스트 및 분석 : 반복 수행, 실패 사례 분석 (3) | [3장](#3-테스트-및-분석) |
 | 트러블슈팅 3건 이상 : 가설-확인-원인-해결, 전후 확인 (2) | [4장](#4-트러블슈팅-5건) |
 | 계획 대비 관리 : 변경 사항, 위험 요소의 실제 결과·대응 (4) | [5장](#5-계획-대비-관리) |
@@ -150,6 +150,80 @@ flowchart TD
 | PWM 122.5Hz | `setup()` 의 Timer1 설정 | [116](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L116) | 삼각파, 분주 256 |
 
 버전 C·D·D 저주파와 비교한 줄 번호표 : [`CODE.md`](CODE.md) · PID 설계 : [`PID.md`](PID.md), [README 4장](../README.md#4-핵심-기술--pid-라인-추종)
+
+### 2-5. 흐름도 : ESP32-CAM `loop()` (사진 한 장마다, 약 48ms)
+
+펌웨어 : [`esp32cam_line.ino`](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino) (브랜치 `extra/esp32cam`). 블루투스 연결(`btTask`), 웹 서버, SD 기록(`recTask`)은 `loop()` 와 따로 도는 작업이라 그림 오른쪽에 따로 적었다.
+
+```mermaid
+flowchart TD
+  S([loop 시작]) --> G["esp_camera_fb_get() : 사진 받기<br>160×120 RGB565, 버퍼 2장 중 최근 것"]
+  G --> D["detectSignal() : 색 판단·신호 확정<br>(신호 인식을 켰을 때, 아래 2-6)"]
+  D --> V웹 화면이 열려 있나?
+  V -- 예 --> VS["HSV 영상 묶어서 웹소켓으로"] --> P
+  V -- 아니오 --> P0.2초 지났거나<br>신호가 바뀌었나?
+  P -- 예 --> PS["pushStatus() : 화면에 신호·차 상태"] --> H
+  P -- 아니오 --> H화면 열림 + 0.6초 지남?
+  H -- 예 --> HB["차에 h (연결 신호)"] --> T
+  H -- 아니오 --> T정지 표지판을 처음 봄?<br>(무시 시간 밖)
+  T -- 예 --> TS["3초 정지 시작<br>그 뒤 5초는 표지판 무시"] --> W
+  T -- 아니오 --> W["보낼 글자 정하기<br>빨간불 또는 표지판 3초 안 → x<br>노랑 → v / 초록·없음 → n"]
+  W --> B글자가 바뀌었거나<br>0.2초 지났나?
+  B -- 예 --> BS["btSend() : 블루투스로 차에"] --> M
+  B -- 아니오 --> M남은 내부 메모리<br>8KB 미만이 5초?
+  M -- 예 --> RS[스스로 재시작] --> E([끝])
+  M -- 아니오 --> E
+
+  subgraph 따로 도는 작업
+    BT["btTask : 메모리 확인 → 블루투스 시작<br>와이파이 우선 → 끊기면 5초마다 다시 연결"]
+    WEB["웹 서버 : 화면, 설정, 웹소켓 조종 글자 → 차"]
+    REC["recTask : 기록할 때만 SD 에 영상 + 로그"]
+  end
+```
+
+### 2-6. 흐름도 : `detectSignal()` (신호 판단)
+
+```mermaid
+flowchart TD
+  S([detectSignal]) --> L["칸마다 색 종류표 colorLut 조회<br>RGB565 → 빨강·초록·노랑·흰색·없음<br>(표는 켤 때 HSV 로 한 번 만듦)"]
+  L --> C["색별 칸 수 세기<br>빨강은 줄별·칸별 위치도 기록"]
+  C --> R빨강 > 160칸 ?
+  R -- 아니오 --> J
+  R -- 예 --> BX["빨강 덩어리 네모 찾기<br>빨강 3칸 미만 줄·칸은 점으로 빼고<br>양 끝 3% 자르기"]
+  BX --> FW["채움 = 네모 안 빨강 %<br>흰색 = 가운데 60% 안 흰색 %"]
+  FW --> J["가장 많은 색 고르기 (160칸 넘는 것)"]
+  J --> K빨강이 가장 많음?
+  K -- 예 --> SG채움 < 80% 이고<br>흰색 ≥ 4% ?
+  SG -- 예 --> N4[후보 = 정지 표지판]
+  SG -- 아니오 --> N1[후보 = 빨간불]
+  K -- 아니오 --> N2["후보 = 초록 / 노랑 / 없음"]
+  N4 & N1 & N2 --> F같은 후보가 연속<br>빨간불 2장, 나머지 3장?
+  F -- 예 --> OK[신호 확정 sigState] --> E([return])
+  F -- 아니오 --> E
+```
+
+- 빨간불만 **2장**으로 확정 : 서는 쪽은 빨라야 안전. 초록·노랑·없음은 **3장** : 잘못 출발하지 않게.
+- 색 판단 이유 (RGB → HSV) : 4장 T5. 표지판 가르기 실측 (표지판 채움 46\~73%·흰색 7\~29%, 빨간불 채움 91\~99%·흰색 0%) : [11-16 보고서 3장](REPORT_20261116.md#3-인지-속도와-색-판단).
+
+### 2-7. ESP32 흐름도 ↔ 코드 대응
+
+| 그림의 칸 | 코드 | 줄 | 설정값 |
+|---|---|---|---|
+| 켤 때 : 색 종류표 → 카메라 → 와이파이 → 웹 서버 → SD 확인 → 블루투스 작업 | `setup()` | [715](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino#L715) | |
+| 색 종류표 만들기 (HSV) | `colorClass()`, `buildColorLut()` | [69](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino#L69) | 4096 칸 |
+| 사진 받기 | `loop()` 의 `esp_camera_fb_get()` | [868](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino#L868) | `CW` 160, `CH` 120 |
+| 색 세기 | `detectSignal()` | [776](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino#L776) · 칸 조회 [796](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino#L796) | |
+| 빨강 덩어리 네모·채움·흰색 | 〃 | [827](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino#L827) | `SIG_MIN` 160, 점 3칸, 자르기 3% |
+| 후보·확정 | 〃 | [858](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino#L858) | `SIGN_FILL_MAX` 80, `SIGN_WHITE_MIN` 4, 빨강 2장 / 나머지 3장 |
+| 화면에 상태 | `pushStatus()` | [895](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino#L895) | 200ms 또는 신호 바뀔 때 |
+| 차에 h | `btSend('h')` | [898](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino#L898) | 600ms |
+| 정지 표지판 3초 | `loop()` | [905](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino#L905) | `STOP_WAIT_MS` 3000, `STOP_IGNORE_MS` 5000 |
+| 보낼 글자 x v n | `loop()` | [907](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino#L907) · 보내기 [910](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino#L910) | 200ms 또는 글자 바뀔 때 |
+| 메모리 안전장치 | `loop()` | [919](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino#L919) | `HEAP_MIN` 8000, 5초 |
+| 블루투스 연결 | `btTask()` | [411](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino#L411) | 와이파이 우선, 재연결 5초 |
+| SD 기록 | `recTask()` | [219](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino#L219) | |
+
+파트별 설명 전체 : [`REQUIREMENTS.md` 부록](REQUIREMENTS.md#부록-esp32-cam-펌웨어-코드-해설)
 
 ---
 
@@ -303,7 +377,7 @@ flowchart TD
 | 확인 | 위치 | 상태 |
 |---|---|---|
 | 요구사항 1\~6 + 추가 3 구현과 확인 | 1장, [`REQUIREMENTS.md`](REQUIREMENTS.md) | 9/9 달성 |
-| 구성도·흐름도·코드 줄 대응 | 2장, [`CODE.md`](CODE.md) | 완료 |
+| 구성도·흐름도·코드 줄 대응 | 2장 (구성도 1, 흐름도 4 : 차 2, ESP32 2), [`CODE.md`](CODE.md) | 완료 |
 | 반복 시험과 실패 분석 | 3장 | 트랙 반복 횟수 【채울 것】 |
 | 트러블슈팅 3건 이상 | 4장 (5건) + 11-16 보고서 7-1 (21건) | 완료 |
 | 계획 대비·위험 | 5장 | 계획 칸 【채울 것】 |
