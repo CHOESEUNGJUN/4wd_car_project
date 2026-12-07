@@ -59,23 +59,25 @@
 ### 2-1. 시스템 구성도
 
 ```mermaid
-flowchart LR
-  subgraph 폰["조종 (사람)"]
-    A1[안드로이드 앱<br>HC-06 SPP]
-    A2[아이폰·맥 앱<br>HM-10 BLE]
-    A3[웹 페이지]
-  end
-  subgraph 차["차 : Arduino UNO (버전 E)"]
-    BT[HC-06 / HM-10] -->|UART 9600<br>D3·D4| UNO[Arduino UNO]
-    LS[라인센서 3개<br>A3 A4 A5] --> UNO
-    US[초음파 HC-SR04<br>TRIG 13 ECHO 12] --> UNO
-    UNO -->|PWM 122.5Hz<br>ENA 9 ENB 10<br>IN 8 5 6 11| DRV[L298N]
-    DRV --> M[TT 모터 4개]
-    BAT[충전지 6개 7.2V] --> DRV
-  end
-  CAM[ESP32-CAM<br>신호등·표지판 HSV<br>따로 5V] -->|블루투스 x v n<br>0.2초마다| BT
-  A1 & A2 & A3 -->|한 글자 명령<br>g b l r q w s a m h| BT
-  BT -->|상태 줄 0.2초마다| A1 & A2 & A3
+flowchart TB
+  APP["폰 앱 3종<br>안드로이드 (HC-06) · 아이폰·맥 (HM-10) · 웹"]
+  CAM["ESP32-CAM (따로 5V)<br>신호등·표지판 HSV 판단"]
+  BT["블루투스 모듈<br>HC-06 / HM-10"]
+  UNO["Arduino UNO (버전 E)<br>loop() : 명령 → 장애물 → 자동 PID / 수동"]
+  LS["라인센서 3개<br>A3 · A4 · A5"]
+  US["초음파 HC-SR04<br>TRIG 13 · ECHO 12"]
+  DRV["L298N 모터 드라이버"]
+  M["TT 모터 4개"]
+  BAT["충전지 6개 7.2V"]
+
+  APP <-->|"명령 한 글자 g b l r q w s a m h ↓<br>↑ 상태 줄 0.2초마다"| BT
+  CAM -->|"신호 x v n<br>0.2초마다"| BT
+  BT <-->|"UART 9600bps<br>D3 · D4"| UNO
+  LS --> UNO
+  US --> UNO
+  UNO -->|"PWM 122.5Hz : ENA 9 · ENB 10<br>방향 : IN 8 · 5 · 6 · 11"| DRV
+  BAT --> DRV
+  DRV --> M
 ```
 
 | 블록 | 하는 일 | 설계 근거 |
