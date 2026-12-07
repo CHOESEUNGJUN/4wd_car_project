@@ -156,7 +156,7 @@ flowchart TD
 펌웨어 : [`esp32cam_line.ino`](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/esp32/esp32cam_line/esp32cam_line.ino) (브랜치 `extra/esp32cam`). 블루투스 연결(`btTask`), 웹 서버, SD 기록(`recTask`)은 `loop()` 와 따로 도는 작업이라 그림 오른쪽에 따로 적었다.
 
 ```mermaid
-flowchart TD
+flowchart LR
   S([loop 시작]) --> G["esp_camera_fb_get() : 사진 받기<br>160×120 RGB565, 버퍼 2장 중 최근 것"]
   G --> D["detectSignal() : 색 판단·신호 확정<br>(신호 인식을 켰을 때, 아래 2-6)"]
   D --> V{"웹 화면이 열려 있나?"}
@@ -184,7 +184,7 @@ flowchart TD
 ### 2-6. 흐름도 : `detectSignal()` (신호 판단)
 
 ```mermaid
-flowchart TD
+flowchart LR
   S([detectSignal]) --> L["칸마다 색 종류표 colorLut 조회<br>RGB565 → 빨강·초록·노랑·흰색·없음<br>(표는 켤 때 HSV 로 한 번 만듦)"]
   L --> C["색별 칸 수 세기<br>빨강은 줄별·칸별 위치도 기록"]
   C --> R{"빨강 > 160칸 ?"}
