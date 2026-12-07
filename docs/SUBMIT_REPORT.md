@@ -17,7 +17,7 @@
 | 제출 항목 (배점) | 장 |
 |---|---|
 | 요구사항 달성 및 시연 (1) | [1장](#1-요구사항-달성-및-시연) |
-| 설계와 구현 설명 : 구성도·흐름도·코드 일치 (2) | [2장](#2-설계와-구현) (차 2-1\~2-4, ESP32-CAM 2-5\~2-7) |
+| 설계와 구현 설명 : 구성도·흐름도·코드 일치 (2) | [2장](#2-설계와-구현) (차 2-1\~2-4, ESP32-CAM 2-5\~2-7, 안드로이드 앱 2-8) |
 | 테스트 및 분석 : 반복 수행, 실패 사례 분석 (3) | [3장](#3-테스트-및-분석) |
 | 트러블슈팅 3건 이상 : 가설-확인-원인-해결, 전후 확인 (2) | [4장](#4-트러블슈팅-5건) |
 | 계획 대비 관리 : 변경 사항, 위험 요소의 실제 결과·대응 (4) | [5장](#5-계획-대비-관리) |
@@ -196,6 +196,32 @@ flowchart TD
 
 파트별 설명 전체 : [`REQUIREMENTS.md` 부록](REQUIREMENTS.md#부록-esp32-cam-펌웨어-코드-해설)
 
+### 2-8. 흐름도 : 안드로이드 앱 (HC-06)
+
+앱 : [`MainActivity.kt`](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt). 네 칸은 따로 움직인다 : ① 연결은 한 번, ② 는 버튼을 누를 때마다, ③ 은 0.2초마다, ④ 는 차에서 글자가 올 때마다.
+
+![안드로이드 앱 흐름도 : ① 기기 찾기·연결, ② 버튼 누를 때, ③ 0.2초마다, ④ 차 상태 받기](img/app_android.png)
+
+<sub>그림 원본 : [`diagrams/app_android.dot`](diagrams/app_android.dot) (Graphviz). 주고받는 글자 규약 : [`PROTOCOL.md`](../PROTOCOL.md)</sub>
+
+- 차의 안전장치와 짝 : 누르는 동안 0.2초마다 같은 글자를 다시 보내므로, 차는 0.45초 명령이 없으면 스스로 선다 (버튼을 떼는 `s` 를 놓쳐도). 자동 모드에서는 0.6초마다 오는 `h` 가 5초 끊기면 선다.
+- 앱도 차의 상태 줄이 5초 안 오면 "원격 제어 불가" 로 버튼을 막는다 (연결은 됐지만 차가 꺼진 경우).
+
+| 그림의 칸 | 코드 | 줄 | 설정값 |
+|---|---|---|---|
+| 앱 시작, 0.2초 반복 시작 | `onCreate()` | [104](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L104) |  |
+| 기기 찾기 (권한·블루투스 확인, 주변 기기) | `scan()` | [237](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L237) | 약 12초 |
+| 목록 (HC- ★ 맨 위, 신호 센 순) | `showList()` | [263](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L263) |  |
+| SPP 연결, 연결 직후 m | `connect()` | [290](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L290) | UUID 00001101 (SPP), 첫 m [308](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L308) |
+| 방향 버튼 누름 | `key()` | [206](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L206) |  |
+| 버튼 뗌 · 앱이 뒤로 감 → s 두 번 | `release()`, `onPause()` | [223](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L223) |  |
+| 모드 버튼 (자동은 확인 창) | `modeBtn` | [124](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L124) | 안전 지연 표시 500ms |
+| 0.2초마다 : 같은 글자 다시, 0.6초마다 h | `repeat` | [74](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L74) | 200ms, h 는 3번째마다 |
+| 원격 제어 가능 판단 (배너·버튼) | `updateLink()` | [188](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L188) | `LINK_TIMEOUT_MS` 5000 |
+| 한 글자 받기 | `onByte()` | [327](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L327) | 64자 넘으면 비움 |
+| 상태 줄 해석·화면 표시 | `onLine()` | [343](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L343) | "ag,23,010,LINE,오차,보정" |
+| 글자 보내기 | `send()` | [231](../apps/android/app/src/main/java/kr/ac/minicar/team2/MainActivity.kt#L231) |  |
+
 ---
 
 ## 3. 테스트 및 분석
@@ -348,7 +374,7 @@ flowchart TD
 | 확인 | 위치 | 상태 |
 |---|---|---|
 | 요구사항 1\~6 + 추가 3 구현과 확인 | 1장, [`REQUIREMENTS.md`](REQUIREMENTS.md) | 9/9 달성 |
-| 구성도·흐름도·코드 줄 대응 | 2장 (구성도 1, 흐름도 4 : 차 2, ESP32 2), [`CODE.md`](CODE.md) | 완료 |
+| 구성도·흐름도·코드 줄 대응 | 2장 (구성도 1, 흐름도 5 : 차 2, ESP32 2, 안드로이드 앱 1), [`CODE.md`](CODE.md) | 완료 |
 | 반복 시험과 실패 분석 | 3장 | 트랙 반복 횟수 【채울 것】 |
 | 트러블슈팅 3건 이상 | 4장 (5건) + 11-16 보고서 7-1 (21건) | 완료 |
 | 계획 대비·위험 | 5장 | 계획 칸 【채울 것】 |
