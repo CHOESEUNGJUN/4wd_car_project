@@ -1,0 +1,38 @@
+// ESP32-CAM detectSignal() 흐름도. 다시 그리기 : dot -Tpng -Gdpi=180 esp_detect.dot -o ../img/esp_detect.png
+digraph G {
+  graph [rankdir=TB, newrank=true, nodesep=0.35, ranksep=0.32, fontname="Apple SD Gothic Neo", fontsize=15, bgcolor=white, pad=0.25];
+  node  [fontname="Apple SD Gothic Neo", fontsize=12, shape=box, style="rounded,filled", fillcolor="#EEF3FB", color="#5B7DB1", penwidth=1.2, margin="0.14,0.07", width=2.3];
+  edge  [fontname="Apple SD Gothic Neo", fontsize=11, color="#555555", arrowsize=0.7];
+
+  subgraph cluster1 { label="① 색 세기 · 빨강 덩어리 모양"; style="rounded"; color="#BBBBBB"; fontcolor="#333333";
+    S  [label="detectSignal 시작", fillcolor="#DDE8D5", color="#6A9A4F"];
+    L  [label="칸마다 색 종류표 조회\nRGB565 → 빨강 · 초록 · 노랑 · 흰색 · 없음\n(표는 켤 때 HSV 로 한 번 만듦)"];
+    C  [label="색별 칸 수 세기\n빨강은 줄 · 칸 위치도 기록"];
+    R  [label="빨강\n> 160칸?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=1.6];
+    BX [label="빨강 덩어리 네모 찾기\n3칸 미만 줄 · 칸은 점으로 빼고\n양 끝 3% 자르기"];
+    FW [label="채움 = 네모 안 빨강 %\n흰색 = 가운데 60% 안 흰색 %"];
+    J  [label="가장 많은 색 고르기\n(160칸 넘는 것)", fillcolor="#FFF2CC", color="#C9A227"];
+    A1 [label="A", shape=circle, style=filled, fillcolor="#444444", fontcolor=white, width=0.35, fixedsize=true];
+    S -> L -> C -> R;
+    R -> BX [label=" 예"];  R -> J [label=" 아니오"];
+    BX -> FW -> J -> A1;
+  }
+  subgraph cluster2 { label="② 신호 고르기 · 확정"; style="rounded"; color="#BBBBBB"; fontcolor="#333333";
+    A2 [label="A", shape=circle, style=filled, fillcolor="#444444", fontcolor=white, width=0.35, fixedsize=true];
+    K  [label="빨강이\n가장 많음?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=1.7];
+    SG [label="채움 < 80% 이고\n흰색 ≥ 4%?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=1.9];
+    N4 [label="후보 = 정지 표지판", width=1.6];
+    N1 [label="후보 = 빨간불", width=1.4];
+    N2 [label="후보 = 초록 / 노랑 / 없음", width=1.9];
+    F  [label="같은 후보가 연속?\n빨간불 2장, 나머지 3장", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=2.6];
+    OK [label="신호 확정 (sigState)", fillcolor="#FFF2CC", color="#C9A227"];
+    E  [label="return\n(확정 안 되면 이전 신호 유지)", fillcolor="#DDE8D5", color="#6A9A4F"];
+    A2 -> K;
+    K -> SG [label=" 예"];  K -> N2 [label=" 아니오"];
+    SG -> N4 [label=" 예"];  SG -> N1 [label=" 아니오"];
+    N4 -> F; N1 -> F; N2 -> F;
+    F -> OK [label=" 예"];  F -> E [label=" 아니오"];  OK -> E;
+  }
+  { rank=same; S; A2; }
+  S -> A2 [style=invis];
+}
