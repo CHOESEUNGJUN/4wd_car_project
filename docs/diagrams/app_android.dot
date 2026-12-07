@@ -1,0 +1,72 @@
+// 안드로이드 앱 (HC-06) 흐름도. 다시 그리기 : dot -Tpng -Gdpi=180 app_android.dot -o ../img/app_android.png
+digraph G {
+  graph [rankdir=TB, newrank=true, nodesep=0.3, ranksep=0.3, fontname="Apple SD Gothic Neo", fontsize=15, bgcolor=white, pad=0.25];
+  node  [fontname="Apple SD Gothic Neo", fontsize=12, shape=box, style="rounded,filled", fillcolor="#EEF3FB", color="#5B7DB1", penwidth=1.2, margin="0.12,0.07", width=2.2];
+  edge  [fontname="Apple SD Gothic Neo", fontsize=11, color="#555555", arrowsize=0.7];
+  node [];
+
+  subgraph cluster1 { label="① 기기 찾기 · 연결"; style="rounded"; color="#BBBBBB"; fontcolor="#333333";
+    S1 [label="앱 시작 onCreate()\n화면 만들기, ③ 0.2초 반복 시작", fillcolor="#DDE8D5", color="#6A9A4F"];
+    K1 [label="[기기 찾기] 누름"];
+    P1 [label="블루투스 권한\n있음?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=1.7];
+    PR [label="권한 요청\n허용하면 다시 찾기"];
+    B1 [label="블루투스\n켜짐?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=1.5];
+    BO [label="\"블루투스를 켜세요\"", fillcolor="#F8D7D7", color="#B85450"];
+    SC [label="페어링된 기기 + 주변 기기 찾기\n(약 12초)"];
+    LS [label="목록 : HC- 기기 ★ 맨 위\n그다음 신호 센 순"];
+    TP [label="기기 누름"];
+    CN [label="SPP 연결 (RFCOMM)\n안 되면 insecure 로 한 번 더"];
+    OK [label="연결됨?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=1.4];
+    FL [label="\"연결 실패\"\n차 전원 · 이름 확인", fillcolor="#F8D7D7", color="#B85450"];
+    MM [label="차에 m (수동으로 맞춤)\n받기 시작 → ④", fillcolor="#FFF2CC", color="#C9A227"];
+    S1 -> K1 -> P1;
+    P1 -> PR [label=" 아니오"]; P1 -> B1 [label=" 예"];
+    B1 -> BO [label=" 아니오"]; B1 -> SC [label=" 예"];
+    SC -> LS -> TP -> CN -> OK;
+    OK -> FL [label=" 아니오"]; OK -> MM [label=" 예"];
+  }
+  subgraph cluster2 { label="② 버튼 누를 때 (사람)"; style="rounded"; color="#BBBBBB"; fontcolor="#333333";
+    S2 [label="버튼 입력", fillcolor="#DDE8D5", color="#6A9A4F"];
+    KT [label="어떤 버튼?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=1.6];
+    DN [label="방향 버튼 누름\n▲ ▼ ◀ ▶ ↺ ↻ ■\n→ 그 글자 바로 보냄\n(누르는 중으로 기억)", fillcolor="#FFF2CC", color="#C9A227"];
+    UP [label="버튼 뗌 · 앱이 뒤로 감\n→ s 두 번 보냄\n(한 글자 놓쳐도 서게)", fillcolor="#FFF2CC", color="#C9A227"];
+    MD [label="지금 자동?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=1.5];
+    TM [label="m 보냄\n(바로 수동)", fillcolor="#FFF2CC", color="#C9A227"];
+    AS [label="확인 창\n\"자동 모드로 전환?\""];
+    TA [label="a 보냄\n0.5초 안전 지연 표시", fillcolor="#FFF2CC", color="#C9A227"];
+    S2 -> KT;
+    KT -> DN [label=" 방향"]; KT -> UP [label=" 뗌"]; KT -> MD [label=" 모드"];
+    MD -> TM [label=" 예"]; MD -> AS [label=" 아니오"];
+    AS -> TA [label=" 전환"];
+  }
+  subgraph cluster3 { label="③ 0.2초마다 (repeat)"; style="rounded"; color="#BBBBBB"; fontcolor="#333333";
+    S3 [label="0.2초 타이머", fillcolor="#DDE8D5", color="#6A9A4F"];
+    LK [label="연결됨 + 상태 줄이\n5초 안에 왔음?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=2.0];
+    NG [label="빨간 배너 \"원격 제어 불가\"\n버튼 막기, 누르던 버튼 놓기", fillcolor="#F8D7D7", color="#B85450"];
+    GO [label="버튼 켜기\n(전환 중이면 주황 배너)"];
+    HD [label="누르고 있는\n버튼 있음?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=1.7];
+    RP [label="같은 글자 다시 보냄", fillcolor="#FFF2CC", color="#C9A227"];
+    HT [label="3번째마다\n(0.6초)?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=1.5];
+    HH [label="h 보냄 (연결 신호)", fillcolor="#FFF2CC", color="#C9A227"];
+    E3 [label="0.2초 뒤 다시", fillcolor="#DDE8D5", color="#6A9A4F"];
+    S3 -> LK;
+    LK -> NG [label=" 아니오"]; LK -> GO [label=" 예"];
+    NG -> HD; GO -> HD;
+    HD -> RP [label=" 예"]; HD -> HT [label=" 아니오"]; RP -> HT;
+    HT -> HH [label=" 예"]; HT -> E3 [label=" 아니오"]; HH -> E3;
+  }
+  subgraph cluster4 { label="④ 차 상태 받기 (받기 작업)"; style="rounded"; color="#BBBBBB"; fontcolor="#333333";
+    S4 [label="한 글자 받음 onByte()", fillcolor="#DDE8D5", color="#6A9A4F"];
+    NL [label="줄 끝 (\\n)?", shape=diamond, style=filled, fillcolor="#FDEBD8", color="#D08B3C", width=1.5];
+    AP [label="버퍼에 붙임\n(64자 넘으면 비움)"];
+    PL [label="onLine() : 상태 줄 해석\n\"ag,23,010,LINE,오차,보정\"\n받은 시각 기록 (③ 의 5초)", fillcolor="#FFF2CC", color="#C9A227"];
+    SH [label="화면 표시\n모드 · 동작, 앞 거리 cm\n센서 ● ○, 단계, PID 오차·보정"];
+    DC [label="연결이 끊기면\n\"연결 끊김\", 기기 찾기 다시", fillcolor="#F8D7D7", color="#B85450"];
+    S4 -> NL;
+    NL -> AP [label=" 아니오"]; NL -> PL [label=" 예"];
+    PL -> SH;
+    SH -> DC [style=invis];
+  }
+  { rank=same; S1; S2; S3; S4; }
+  S1 -> S2 -> S3 -> S4 [style=invis];
+}
