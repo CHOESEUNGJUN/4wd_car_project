@@ -175,7 +175,7 @@ Version D only adds handling of the signal letters `x v n` to versions C/E (the 
 
 **Source code remains open source under the MIT License.** Use, modification, redistribution and commercial use of code are permitted under MIT; retain its copyright and permission notices.
 
-**Non-code materials have separate terms.** Copyright in original photographs, videos, figures, drive logs and documentation remains with their respective photographers and creators. Materials personally photographed or created by repository owner CHOESEUNGJUN remain that person's copyrighted work.
+**Non-code materials have separate terms.** Copyright in all works other than code belongs to repository owner CHOESEUNGJUN (third-party materials excepted).
 
 - Viewing, copying, modification and sharing are permitted solely for non-commercial education and learning. Identify the original creator, link to this repository, retain these terms and indicate changes.
 - Commercial or business use is prohibited, including sales, advertising, promotion, paid courses or teaching materials, and use in products or services. An educational label does not permit commercial use. Other uses require prior written permission from the relevant rights holder.

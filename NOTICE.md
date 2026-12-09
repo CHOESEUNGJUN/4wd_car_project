@@ -2,7 +2,7 @@
 
 > 4wd-car — Team 2 "Gulno" (굴노 · 굴러라 노란바퀴), 2026. **소스 코드: MIT / Source code: MIT. 비코드 자료: 비상업적 교육 목적에 한정 / Non-code materials: non-commercial education only.**
 >
-> 최종 갱신 / Last updated: 2026-12-09
+> 최종 갱신 / Last updated: 2026-12-09 (저작권 귀속 정리 / ownership clarified)
 
 ## 1. 코드와 비코드 자료 / Code and non-code materials
 
@@ -17,12 +17,10 @@ The MIT grant in `LICENSE` covers project source code. Photographs, videos, figu
 
 ### 비코드 자료 이용 조건 / Non-code material terms
 
-1. **권리 귀속 / Ownership**: 직접 촬영·제작한 자료의 저작권은 해당 촬영자·제작자에게 있습니다. 저장소 소유자 CHOESEUNGJUN이 직접 촬영·제작한 사진·영상·문서 등의 저작권은 본인에게 있으며, 공개만으로 양도되지 않습니다. 다른 제작자나 공동저작자의 권리는 각자에게 남습니다.
-   Copyright remains with the respective photographers and creators. Original materials personally photographed or created by repository owner CHOESEUNGJUN remain that person's copyrighted work; publication does not transfer ownership. Other creators' and joint authors' rights remain theirs.
-   팀원이 찍은 주행 영상과 그 영상에서 만든 GIF(예: 2026-12-09 `docs/img/drive_20261209_*.gif`, 브랜치 main)의 저작권은 촬영자에게 있으며, 같은 비코드 조건으로 공개합니다. 원본 영상은 저장소에 포함하지 않습니다.
-   Driving videos filmed by team members and GIFs made from them (e.g. 2026-12-09 `docs/img/drive_20261209_*.gif` on branch main) belong to whoever filmed them and are released under the same non-code terms. The original videos are not included in the repository.
-2. **허용 범위 / Permission**: 비상업적 교육·학습 목적으로만 열람·복제·수정·공유할 수 있습니다. 원저작자, 저장소 주소(https://github.com/CHOESEUNGJUN/4wd_car_project), 이 조건을 표시하고 수정 여부를 밝혀야 합니다. 개별 제작자 표시가 없으면 저장소 출처를 "4wd-car Team 2 Gulno / CHOESEUNGJUN"으로 표시하되, 타인의 저작자를 임의로 변경해서는 안 됩니다.
-   Viewing, copying, modification and sharing are permitted solely for non-commercial education and learning. Credit the original creator, link to the repository, retain these terms and identify modifications. If no individual creator is identified, cite the repository as "4wd-car Team 2 Gulno / CHOESEUNGJUN" without misattributing authorship.
+1. **권리 귀속 / Ownership**: 이 저장소의 코드를 제외한 모든 저작물(사진·영상·영상에서 만든 GIF·그림·흐름도·주행 로그·측정 데이터·문서 등, 위 표의 비코드 자료)의 저작권은 저장소 소유자 **CHOESEUNGJUN** 에게 있으며, 공개만으로 양도되지 않습니다. 단, 아래 2장·3장의 제3자 자료는 각 권리자에게 있습니다. 원본 영상은 저장소에 포함하지 않습니다.
+   Copyright in all works in this repository other than code (photos, videos, GIFs made from videos, figures, flowcharts, drive logs, measurement data, documentation and the other non-code materials in the table above) belongs to repository owner **CHOESEUNGJUN**; publication does not transfer ownership. Third-party materials in sections 2 and 3 below remain with their owners. The original videos are not included in the repository.
+2. **허용 범위 / Permission**: 비상업적 교육·학습 목적으로만 열람·복제·수정·공유할 수 있습니다. 저작자 "CHOESEUNGJUN (4wd-car Team 2 Gulno)", 저장소 주소(https://github.com/CHOESEUNGJUN/4wd_car_project), 이 조건을 표시하고 수정 여부를 밝혀야 합니다.
+   Viewing, copying, modification and sharing are permitted solely for non-commercial education and learning. Credit "CHOESEUNGJUN (4wd-car Team 2 Gulno)", link to the repository, retain these terms and identify modifications.
 3. **상업적 이용 금지 / No commercial use**: 판매, 광고·홍보, 유료 강의·교재, 제품·서비스 제공 등 사업·영리 목적 이용은 금지합니다. 교육 목적을 표방하더라도 상업적 이용이면 허용되지 않습니다. 이 범위를 벗어난 이용은 해당 권리자의 사전 서면 허락이 필요합니다.
    Business and commercial use, including sales, advertising, promotion, paid courses or teaching materials, and use in products or services, is prohibited. An educational label does not permit commercial use. Uses outside this permission require prior written consent from the relevant rights holder.
 4. **침해 대응 / Enforcement**: 무단 상업적 이용 등 저작권 침해가 확인되면 이용 중단·삭제 요구, 손해배상 청구 등 관련 법령에 따른 법적 조치를 취할 수 있습니다. 법령상 허용되는 인용 등 저작권 제한·예외는 영향을 받지 않습니다.
