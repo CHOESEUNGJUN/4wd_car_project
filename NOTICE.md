@@ -1,6 +1,8 @@
 # NOTICE : 저작권과 라이선스 / Copyright and licenses
 
 > 4wd-car — Team 2 "Gulno" (굴노 · 굴러라 노란바퀴), 2026. **소스 코드: MIT / Source code: MIT. 비코드 자료: 비상업적 교육 목적에 한정 / Non-code materials: non-commercial education only.**
+>
+> 최종 갱신 / Last updated: 2026-12-09
 
 ## 1. 코드와 비코드 자료 / Code and non-code materials
 
@@ -9,14 +11,16 @@ The MIT grant in `LICENSE` covers project source code. Photographs, videos, figu
 
 | 대상 / Material | 조건 / Terms |
 |---|---|
-| Arduino 스케치, ESP32-CAM 펌웨어·웹 코드, 앱, MATLAB·Simulink 스크립트, 시험·도구 / Arduino sketches, ESP32-CAM firmware and web code, apps, MATLAB/Simulink scripts, tests and tools | **MIT** — [`LICENSE`](LICENSE). 상업적 이용 허용 / Commercial use permitted. |
-| 직접 제작한 사진·영상·그림(그래프·스코프 화면 포함)·주행 로그·독립된 설명 문서, README의 해당 자료, 릴리스의 해당 자료 / Original photos, videos, figures (including graphs and scope screenshots), drive logs, standalone documentation and such materials in README files and releases | **비상업적 교육·학습 목적만 허용 / Non-commercial education and learning only**, 아래 조건 적용 / subject to the terms below. |
+| Arduino 스케치, ESP32-CAM 펌웨어·웹 코드, 앱, MATLAB·Simulink 스크립트, 측정 분석 스크립트(`docs/measure/*.py`), 시험·도구 / Arduino sketches, ESP32-CAM firmware and web code, apps, MATLAB/Simulink scripts, measurement analysis scripts (`docs/measure/*.py`), tests and tools | **MIT** — [`LICENSE`](LICENSE). 상업적 이용 허용 / Commercial use permitted. |
+| 직접 제작한 사진·영상·영상에서 만든 GIF·그림(그래프·스코프 화면·흐름도와 그 원본 `docs/diagrams/*.dot` 포함)·주행 로그·측정 데이터(로직 애널라이저 `.sr`·`.pvs`·CSV)·독립된 설명 문서, README의 해당 자료, 릴리스의 해당 자료 / Original photos, videos, GIFs made from videos, figures (including graphs, scope screenshots, flowcharts and their `docs/diagrams/*.dot` sources), drive logs, measurement data (logic-analyzer `.sr`, `.pvs`, CSV), standalone documentation and such materials in README files and releases | **비상업적 교육·학습 목적만 허용 / Non-commercial education and learning only**, 아래 조건 적용 / subject to the terms below. |
 | 제3자 구성 요소·자료 / Third-party components and materials | 원래 권리자와 라이선스 유지 / Original rights and licenses remain applicable. |
 
 ### 비코드 자료 이용 조건 / Non-code material terms
 
 1. **권리 귀속 / Ownership**: 직접 촬영·제작한 자료의 저작권은 해당 촬영자·제작자에게 있습니다. 저장소 소유자 CHOESEUNGJUN이 직접 촬영·제작한 사진·영상·문서 등의 저작권은 본인에게 있으며, 공개만으로 양도되지 않습니다. 다른 제작자나 공동저작자의 권리는 각자에게 남습니다.
    Copyright remains with the respective photographers and creators. Original materials personally photographed or created by repository owner CHOESEUNGJUN remain that person's copyrighted work; publication does not transfer ownership. Other creators' and joint authors' rights remain theirs.
+   팀원이 찍은 주행 영상과 그 영상에서 만든 GIF(예: 2026-12-09 `docs/img/drive_20261209_*.gif`, 브랜치 main)의 저작권은 촬영자에게 있으며, 같은 비코드 조건으로 공개합니다. 원본 영상은 저장소에 포함하지 않습니다.
+   Driving videos filmed by team members and GIFs made from them (e.g. 2026-12-09 `docs/img/drive_20261209_*.gif` on branch main) belong to whoever filmed them and are released under the same non-code terms. The original videos are not included in the repository.
 2. **허용 범위 / Permission**: 비상업적 교육·학습 목적으로만 열람·복제·수정·공유할 수 있습니다. 원저작자, 저장소 주소(https://github.com/CHOESEUNGJUN/4wd_car_project), 이 조건을 표시하고 수정 여부를 밝혀야 합니다. 개별 제작자 표시가 없으면 저장소 출처를 "4wd-car Team 2 Gulno / CHOESEUNGJUN"으로 표시하되, 타인의 저작자를 임의로 변경해서는 안 됩니다.
    Viewing, copying, modification and sharing are permitted solely for non-commercial education and learning. Credit the original creator, link to the repository, retain these terms and identify modifications. If no individual creator is identified, cite the repository as "4wd-car Team 2 Gulno / CHOESEUNGJUN" without misattributing authorship.
 3. **상업적 이용 금지 / No commercial use**: 판매, 광고·홍보, 유료 강의·교재, 제품·서비스 제공 등 사업·영리 목적 이용은 금지합니다. 교육 목적을 표방하더라도 상업적 이용이면 허용되지 않습니다. 이 범위를 벗어난 이용은 해당 권리자의 사전 서면 허락이 필요합니다.
@@ -48,6 +52,10 @@ Not stored in this repository (downloaded at build time) unless noted, or linked
 | AndroidX, Kotlin standard library | 안드로이드 앱 / Android app | Apache-2.0 |
 | SwiftUI, CoreBluetooth (Apple SDK) | 아이폰·맥 앱 / iOS and macOS app | Apple SDK license |
 | Web Bluetooth / Web Serial (브라우저 기능 / browser APIs) | `apps/web/index.html` | — |
+| Graphviz (`dot`) | `docs/diagrams/*.dot` 흐름도를 그림으로 만들 때 씀, 배포 안 함 / renders the flowcharts, not distributed | EPL-1.0 |
+| sigrok, PulseView | 로직 애널라이저 측정·디코딩 (12-05), 배포 안 함 / logic-analyzer capture and decoding (12-05), not distributed | GPL-3.0 |
+| Saleae Logic16 펌웨어 / firmware | sigrok 이 Logic16 을 쓰려면 필요. Saleae 공식 소프트웨어에서 각자 추출하며 **저장소·릴리스에 넣지 않음** / needed by sigrok for the Logic16; each user extracts it from Saleae's own software and it is **not included in the repo or releases** | Saleae 소유 / proprietary |
+| OpenCV, Pillow (Python) | 주행 영상에서 GIF 를 만들 때 씀, 배포 안 함 / used to make the driving GIFs from the videos, not distributed | Apache-2.0 / MIT-CMU (HPND) |
 | MATLAB, Simulink (MathWorks) | `docs/matlab/` 스크립트를 돌리고 문서 그래프를 그리는 데 씀. 저장소·릴리스에 들어 있지 않음, 돌리려면 각자의 MATLAB·Simulink 라이선스 필요 / used to run `docs/matlab/` and draw the document graphs; not included, running them needs your own MATLAB · Simulink license | MathWorks 상용 라이선스 / commercial |
 
 - **LGPL 부분 / LGPL parts** : 릴리스 펌웨어(`4wd-car-esp32cam-v1.0-*.bin`)에는 LGPL-2.1 인 arduino-esp32 가 링크되어 있습니다. 이 저장소에 펌웨어 소스와 빌드 설정(`esp32/esp32cam_line/platformio.ini`)이 모두 있어서, 누구나 그 라이브러리를 바꿔 다시 빌드·링크할 수 있습니다 ([`docs/ESP32_UPLOAD.md`](docs/ESP32_UPLOAD.md) 방법 B). 라이브러리 소스 : https://github.com/espressif/arduino-esp32 , https://github.com/pioarduino/platform-espressif32
