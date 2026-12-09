@@ -48,7 +48,7 @@ PID 라인트레이서 + 저주파 PWM 주행 + 블루투스 수동 / 자동 전
 | 목표 | PID 로 검은 선을 따라가는 자율주행 + 블루투스 수동 / 자동 전환 |
 | 만든 것 | 버전 C (PID) → **버전 E** (PID + 저주파 PWM 122.5Hz, 저주파에 맞춘 PID·속도), 앱 3종 (안드로이드·아이폰·웹), 끊김·장애물 안전장치 |
 | 결과 | **트랙 통과** (2026-11-16 버전 C·E, 2026-11-23 저주파 값 맞춤, 2026-12-09 급곡선 수정·KP 40 / KD 28 로 미로부터 완주) |
-| 자세히 | [4장 PID](#4-핵심-기술--pid-라인-추종), [5장 저주파](#5-무엇을-왜-바꿨나--고주파--저주파-주행), [`docs/PWM.md`](docs/PWM.md), [PWM 실측](docs/REPORT_20261205.md), [`docs/CODE.md`](docs/CODE.md) |
+| 자세히 | [4장 PID](#4-핵심-기술--pid-라인-추종), [5장 저주파](#5-무엇을-왜-바꿨나--고주파--저주파-주행), [`docs/PWM.md`](docs/PWM.md), [PWM 실측](docs/REPORT_20261205.md), [12-09 퍼즐 매트 주행](docs/REPORT_20261209.md), [`docs/CODE.md`](docs/CODE.md) |
 
 **추가 과제 (ESP32-CAM 신호등·정지 표지판)** 는 브랜치 [`extra/esp32cam`](https://github.com/CHOESEUNGJUN/4wd_car_project/tree/extra/esp32cam) 에 따로 있다 (9장).
 

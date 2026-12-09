@@ -48,7 +48,7 @@ If the link drops, the car stops by itself, and while it drives on its own the p
 | Goal | Follow a black line autonomously with PID + Bluetooth manual / auto switch |
 | What we built | Version C (PID) → **version E** (PID + low-frequency PWM 122.5 Hz, PID and speeds tuned for it), 3 apps (Android, iPhone, web), link-loss and obstacle safety |
 | Result | **Passed the track** (2026-11-16 versions C and E; low-frequency values tuned 2026-11-23; 2026-12-09 sharp-turn fix and KP 40 / KD 28, full run from the centre maze) |
-| Details | [ch. 4 PID](#4-core-technique-pid-line-following), [ch. 5 low frequency](#5-what-we-changed-and-why-high--low-frequency-pwm), [`docs/PWM.en.md`](docs/PWM.en.md), [PWM measurement](docs/REPORT_20261205.en.md), [`docs/CODE.en.md`](docs/CODE.en.md) |
+| Details | [ch. 4 PID](#4-core-technique-pid-line-following), [ch. 5 low frequency](#5-what-we-changed-and-why-high--low-frequency-pwm), [`docs/PWM.en.md`](docs/PWM.en.md), [PWM measurement](docs/REPORT_20261205.en.md), [12-09 puzzle-mat run](docs/REPORT_20261209.en.md), [`docs/CODE.en.md`](docs/CODE.en.md) |
 
 **The extra assignment (ESP32-CAM traffic lights and stop signs)** lives on branch [`extra/esp32cam`](https://github.com/CHOESEUNGJUN/4wd_car_project/tree/extra/esp32cam) (chapter 9).
 
