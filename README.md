@@ -35,7 +35,7 @@ PID 라인트레이서 + 저주파 PWM 주행 + 블루투스 수동 / 자동 전
 
 | 버전 | 폴더 | 모터 PWM | 카메라 | 상태 |
 |---|---|---|---|---|
-| **C** | `arduino/team2_bt_pid/` | 고주파 (기본 976.6Hz) | 없음 | **통과** (2026-11-16, 팀 차량 코드) |
+| **C** | `arduino/team2_bt_pid/` | 고주파 (기본 976.6Hz) | 없음 | 통과 (2026-11-16, 팀 차량 코드). **퍼즐 매트 트랙에서는 이음새 요철에 걸려 멈춤** (저속 힘 부족, PID 가 동작할 수 없음) → 저주파 E 사용 |
 | **E (기본)** | `arduino/motor_control_low_frequency/` | **저주파 약 122Hz** (배선 4개 맞바꿈) | 없음 | **통과** (2026-11-16, 더 부드러움) |
 | D | 브랜치 [`extra/esp32cam`](https://github.com/CHOESEUNGJUN/4wd_car_project/tree/extra/esp32cam) (**ESP32-CAM 전용**, 추가 과제) | 저주파 | ESP32-CAM : 신호등·정지 표지판 | **통과** (2026-11-18) — 브랜치 README |
 

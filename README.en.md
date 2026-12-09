@@ -35,7 +35,7 @@ If the link drops, the car stops by itself, and while it drives on its own the p
 
 | Version | Folder | Motor PWM | Camera | Status |
 |---|---|---|---|---|
-| **C** | `arduino/team2_bt_pid/` | High frequency (default 976.6 Hz) | None | **Passed** (2026-11-16, team car code) |
+| **C** | `arduino/team2_bt_pid/` | High frequency (default 976.6 Hz) | None | Passed (2026-11-16, team car code). **On the puzzle-mat track it gets stuck on the joints between mats** (too little force at low speed, so PID cannot do its job) → use low-frequency E |
 | **E (default)** | `arduino/motor_control_low_frequency/` | **Low frequency \~122 Hz** (swap 4 wires) | None | **Passed** (2026-11-16, smoother) — [release 1.0.1](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-low-frequency-pwm-pid-control-car-v1.0.1) |
 | D | branch [`extra/esp32cam`](https://github.com/CHOESEUNGJUN/4wd_car_project/tree/extra/esp32cam) (**ESP32-CAM only**, extra assignment) | low | ESP32-CAM: traffic lights and stop signs | **Passed** (2026-11-18) — branch README |
 
