@@ -30,7 +30,7 @@ Line numbers point to the default car code, **version E** ([`motor_control_low_f
 
 In version D the ESP32 holds the HC-06, so a button on the web page goes web page → Wi-Fi → ESP32 → Bluetooth and reaches the car as **the same letters** (`g b l r q w s a m`). The car code is exactly the same as with the app.
 
-**Code** — car [`driveManual()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L330-L341) :
+**Code** — car [`driveManual()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L332-L343) :
 ```cpp
 case 'g': driveManualLR( MAN_FWD,  MAN_FWD); break;              // forward
 case 'b': driveManualLR(-MAN_FWD, -MAN_FWD); break;              // back
@@ -52,7 +52,7 @@ function release() { if (held === null) return; held = null; write?.('s'); write
 
 **How**: "Auto" in the app → confirm dialog → `a`; "Manual" → `m`. Going to auto holds the car stopped for 0.5 s first (safety delay); going to manual is immediate. Pressing a direction button during auto counts as a person taking over and switches to manual at once.
 
-**Code** [`setMode()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L319-L328) :
+**Code** [`setMode()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L321-L330) :
 ```cpp
 void setMode(Mode m) {
   mode = m;
@@ -72,7 +72,7 @@ void setMode(Mode m) {
 
 <p align="center"><img src="img/car_front.jpg" width="32%" alt="Front: 3 line sensors, ultrasonic"> <img src="https://raw.githubusercontent.com/CHOESEUNGJUN/4wd_car_project/extra/esp32cam/docs/img/gallery/drive_0011_full.gif" width="58%" alt="Line following"><br><sub>Left: front of the car (3 line sensors underneath) · right: auto line following (recorded by the car)</sub></p>
 
-**Code** [`pidLine()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L185-L245) :
+**Code** [`pidLine()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L186-L247) :
 ```cpp
 if ((e > 0 && integ < 0) || (e < 0 && integ > 0)) integ = 0;   // clear I when the error crosses
 integ = constrain(integ + e * dt, -I_LIMIT, I_LIMIT);           // I
@@ -81,7 +81,7 @@ float u = KP * e + KI * integ + dTerm;                          // P + I + D
 int left = BASE + (int)u, right = BASE - (int)u;
 driveManualLR(constrain(left, 0, 255), constrain(right, 0, 255));
 ```
-**Stability**: KP 51 → 30, KD 25, BASE 90 (tuned for low frequency, 2026-11-23) reduced weaving on straights. More in README chapter 4 and [`PID.md`](PID.md) (Korean).
+**Stability**: KP 51 → 30, KD 25, BASE 90 (tuned for low frequency, 2026-11-23) reduced weaving on straights; on 2026-12-09 the track tuning moved to KP 40, KD 28, which drives straight with no weaving. More in README chapter 4 and [`PID.md`](PID.md) (Korean).
 
 ---
 
@@ -89,7 +89,7 @@ driveManualLR(constrain(left, 0, 255), constrain(right, 0, 255));
 
 **How**: characters from the HC-06 are read one at a time over D3/D4 SoftwareSerial (9600). **Anything not in the command table (newlines etc.) is dropped**; `h` (heartbeat) only refreshes the link time; `a`/`m` switch mode; the rest are stored as the drive command.
 
-**Code** [`serviceBT()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L266-L282) :
+**Code** [`serviceBT()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L268-L284) :
 ```cpp
 while (BT.available()) {
   char c = BT.read();
@@ -113,7 +113,7 @@ Car → app: one status line every 0.2 s (`ag,23,010,LINE` = mode, action, dista
 
 **How**: the mode lives in one variable, `enum Mode {{ MANUAL, AUTO }}`, changed only by `setMode()`. Each pass `loop()` checks it and **branches to `pidLine()` in auto or `driveManual()` in manual**. The switch hold and obstacles are handled before either.
 
-**Code** [`loop()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L146-L168) :
+**Code** [`loop()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L147-L169) :
 ```cpp
 void loop() {
   serviceBT();                                           // read commands
@@ -178,7 +178,7 @@ void loop() {
 
 **How**: the ultrasonic sensor (HC-SR04, TRIG 13 · ECHO 12) fires every 60 ms. **Within 10 cm**, auto stops and manual blocks only forward commands (`g l r`; back and spin still work). After 5 clear readings in a row it drives again.
 
-**Code** [`updateObstacle()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L249-L260) :
+**Code** [`updateObstacle()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L251-L262) :
 ```cpp
 long duration = pulseIn(echoPin, HIGH, 12000);
 int mm = duration * 340L / 2000;                          // round-trip time → distance (mm)
@@ -235,7 +235,7 @@ int left = baseSpeed() + (int)u, right = baseSpeed() - (int)u;              // s
 
 ![Coil current at the same analogWrite, 976.6 Hz vs 122.5 Hz (MATLAB · Simulink)](img/pwm_coil_current.en.png)
 
-**Code** [`setup()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L126-L128) :
+**Code** [`setup()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L127-L129) :
 ```cpp
 TIMSK1 = 0;              // turn off the Servo library Timer1 interrupt
 TCCR1A = _BV(WGM10);     // 8-bit phase-correct PWM (triangle)

@@ -139,15 +139,15 @@ flowchart TD
 
 | 그림의 칸 | 코드 | 줄 (버전 E) | 설정값 |
 |---|---|---|---|
-| 명령 읽기 | `serviceBT()` | [266](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L266) | 상태 줄 200ms, `AUTO_LINK_MS` 5000 |
-| 모드 전환·안전 정지 | `setMode()` | [319](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L319) | `SWITCH_HOLD_MS` 500 |
-| 한 바퀴 분기 | `loop()` | [146](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L146) | `LINK_MS` 450 |
-| 초음파 | `updateObstacle()` | [249](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L249) | `AVOID_MM` 100 |
-| 센서 → 오차 | `lineError()` | [174](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L174) | |
-| PID·코너·선 놓침 | `pidLine()` | [185](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L185) | KP 30, KI 0, KD 25, BASE 90, 코너 150 / −100 |
-| 수동 조종 | `driveManual()` | [330](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L330) | 전진 80 |
-| 최소 힘·킥 | `shapePwm()`, `driveManualLR()` | [350](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L350) | `MIN_PWM` 60, `KICK_PWM` 130, `KICK_MS` 60 |
-| PWM 122.5Hz | `setup()` 의 Timer1 설정 | [116](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L116) | 삼각파, 분주 256 |
+| 명령 읽기 | `serviceBT()` | [268](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L268) | 상태 줄 200ms, `AUTO_LINK_MS` 5000 |
+| 모드 전환·안전 정지 | `setMode()` | [321](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L321) | `SWITCH_HOLD_MS` 500 |
+| 한 바퀴 분기 | `loop()` | [147](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L147) | `LINK_MS` 450 |
+| 초음파 | `updateObstacle()` | [251](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L251) | `AVOID_MM` 100 |
+| 센서 → 오차 | `lineError()` | [175](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L175) | |
+| PID·코너·선 놓침 | `pidLine()` | [186](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L186) | KP 40, KI 0, KD 28, BASE 90, 코너 150 / −100 |
+| 수동 조종 | `driveManual()` | [332](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L332) | 전진 80 |
+| 최소 힘·킥 | `shapePwm()`, `driveManualLR()` | [352](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L352) | `MIN_PWM` 60, `KICK_PWM` 130, `KICK_MS` 60 |
+| PWM 122.5Hz | `setup()` 의 Timer1 설정 | [117](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L117) | 삼각파, 분주 256 |
 
 버전 C·D·D 저주파와 비교한 줄 번호표 : [`CODE.md`](CODE.md) · PID 설계 : [`PID.md`](PID.md), [README 4장](../README.md#4-핵심-기술--pid-라인-추종)
 

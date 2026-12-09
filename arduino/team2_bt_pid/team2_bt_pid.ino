@@ -106,6 +106,7 @@ int pidErr = 0;           // 지금 오차 (-3~3)
 float pidOut = 0;         // 지금 보정값
 int motorL = 0, motorR = 0;   // 실제로 모터에 준 속도 (-255~255, 음수는 뒤로). 시리얼 로그용
 int lastErr = 0, lastSide = 0;
+bool lostAtCorner = false;   // 선을 놓치기 직전에 옆 센서가 선을 보고 있었음 (급곡선·90도 코너)
 float integ = 0, dTerm = 0;
 unsigned long lastPid = 0, lostSince = 0, crossSince = 0;
 
@@ -181,20 +182,21 @@ void pidLine() {
   int L = digitalRead(L_Line), C = digitalRead(C_Line), R = digitalRead(R_Line);
   int e;
   bool lostPid = false;                      // 선 놓친 직후 : 회전 대신 PID 보정
+  bool afterCross = false;
 
   if (L && C && R) {                         // 모두 검정 : 교차선이면 지나가고, 오래 계속되면 선 끝
     if (crossSince == 0) crossSince = now;
     if (now - crossSince >= CROSS_STOP_MS) { stopCar(); stage = "END"; resetPid(); return; }
     stage = "CROSS";
     e = 0;
-  } else crossSince = 0;
+  } else { afterCross = crossSince != 0; crossSince = 0; }   // 모두 검정 다음 (90도 코너가 센서 줄에 걸친 경우)
 
   if (!L && !C && !R) {                      // 선 놓침 : PID 보정 -> 마지막 쪽으로 크게 꺾으며 찾기 -> 반대쪽 -> 정지
-    if (lostSince == 0) lostSince = now;
+    if (lostSince == 0) { lostSince = now; lostAtCorner = lastErr != 0 || afterCross; }   // 급곡선·90도 코너 : 옆 센서나 모두 검정 다음에 놓침
     unsigned long lost = now - lostSince;
     if (lost >= LOST_PID_MS + LOST_STOP_MS + (lastSide != 0 ? BACK_SEARCH_MS : 0)) { stopCar(); stage = "LOST"; resetPid(); return; }
     stage = "NOLINE";
-    lostPid = lost < LOST_PID_MS;
+    lostPid = lost < LOST_PID_MS && !lostAtCorner;   // 급곡선에서 놓치면 앞으로 가지 않고 바로 꺾음
     e = (lost < LOST_PID_MS + LOST_STOP_MS ? lastSide : -lastSide) * 3;   // 마지막 쪽 먼저, 못 찾으면 반대쪽
   } else if (!(L && C && R)) {
     lostSince = 0;

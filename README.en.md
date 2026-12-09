@@ -274,7 +274,7 @@ Edit the numbers in the `[설정]` (settings) block at the top of the sketch (`m
 
 | Name | Value | Meaning |
 |---|---|---|
-| `KP` / `KI` / `KD` | C 51 / 0.2 / 30 · **E 30 / 0 / 25** | P, I, D gains |
+| `KP` / `KI` / `KD` | C 51 / 0.2 / 30 · **E 40 / 0 / 28** | P, I, D gains |
 | `BASE` | C 120 · **E 90** | base speed on straights |
 | `CORNER_OUT` / `CORNER_IN` | C 180 / −90 · **E 150 / −100** | outer / inner wheel in corners |
 | `MIN_PWM` | C 90 · **E 60** | minimum power when non-zero |

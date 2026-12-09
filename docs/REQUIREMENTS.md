@@ -30,7 +30,7 @@
 
 버전 D 에서는 HC-06 에 ESP32 가 붙어 있어서, 조종 버튼을 누르면 웹 화면 → 와이파이 → ESP32 → 블루투스로 **같은 글자**(`g b l r q w s a m`)가 차에 간다. 차 코드는 앱으로 조종할 때와 똑같다.
 
-**코드** — 차 [`driveManual()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L330-L341) :
+**코드** — 차 [`driveManual()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L332-L343) :
 ```cpp
 case 'g': driveManualLR( MAN_FWD,  MAN_FWD); break;              // 전진
 case 'b': driveManualLR(-MAN_FWD, -MAN_FWD); break;              // 후진
@@ -52,7 +52,7 @@ function release() { if (held === null) return; held = null; write?.('s'); write
 
 **설명** : 앱의 "자동으로" → 확인 창 → `a`, "수동으로" → `m`. 자동으로 갈 때는 0.5초 무조건 정지(안전 지연) 뒤 출발, 수동으로 갈 때는 즉시. 자동 중에 방향 버튼을 누르면 사람이 개입한 것으로 보고 바로 수동으로 바뀐다.
 
-**코드** [`setMode()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L319-L328) :
+**코드** [`setMode()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L321-L330) :
 ```cpp
 void setMode(Mode m) {
   mode = m;
@@ -72,7 +72,7 @@ void setMode(Mode m) {
 
 <p align="center"><img src="img/car_front.jpg" width="32%" alt="차 앞 : 라인센서 3개, 초음파"> <img src="https://raw.githubusercontent.com/CHOESEUNGJUN/4wd_car_project/extra/esp32cam/docs/img/gallery/drive_0011_full.gif" width="58%" alt="라인 주행"><br><sub>왼쪽 : 차 앞 (바닥에 라인센서 3개) · 오른쪽 : 자동 라인 주행 (차의 카메라 기록)</sub></p>
 
-**코드** [`pidLine()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L185-L245) :
+**코드** [`pidLine()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L186-L247) :
 ```cpp
 if ((e > 0 && integ < 0) || (e < 0 && integ > 0)) integ = 0;   // 반대로 넘어가면 I 비움
 integ = constrain(integ + e * dt, -I_LIMIT, I_LIMIT);           // I
@@ -81,7 +81,7 @@ float u = KP * e + KI * integ + dTerm;                          // P + I + D
 int left = BASE + (int)u, right = BASE - (int)u;
 driveManualLR(constrain(left, 0, 255), constrain(right, 0, 255));
 ```
-**주행 안정성 개선** : KP 51 → 30, KD 25, BASE 90 (저주파에 맞춤, 2026-11-23) 으로 직선 흔들림을 줄였다. 자세히는 README 4장, [`PID.md`](PID.md).
+**주행 안정성 개선** : KP 51 → 30, KD 25, BASE 90 (저주파에 맞춤, 2026-11-23) 으로 직선 흔들림을 줄였고, 2026-12-09 트랙에서 KP 40, KD 28 로 다시 맞춰 흔들림 없이 직선으로 간다. 자세히는 README 4장, [`PID.md`](PID.md).
 
 ---
 
@@ -89,7 +89,7 @@ driveManualLR(constrain(left, 0, 255), constrain(right, 0, 255));
 
 **설명** : HC-06 이 받은 글자를 D3/D4 소프트웨어 시리얼(9600)로 한 글자씩 읽는다. **명령표에 없는 글자(줄바꿈 등)는 버리고**, `h`(연결 신호)는 연결 시각만 갱신, `a`/`m` 은 모드 전환, 나머지는 주행 명령으로 저장한다.
 
-**코드** [`serviceBT()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L266-L282) :
+**코드** [`serviceBT()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L268-L284) :
 ```cpp
 while (BT.available()) {
   char c = BT.read();
@@ -113,7 +113,7 @@ while (BT.available()) {
 
 **설명** : 모드는 `enum Mode {{ MANUAL, AUTO }}` 변수 하나에 들고 있고, `setMode()` 로만 바뀐다. `loop()` 가 매번 이 값을 보고 **자동이면 `pidLine()`, 수동이면 `driveManual()`** 로 갈라진다. 장애물·전환 대기는 두 모드 앞에서 먼저 처리한다.
 
-**코드** [`loop()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L146-L168) :
+**코드** [`loop()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L147-L169) :
 ```cpp
 void loop() {
   serviceBT();                                           // 명령 받기
@@ -178,7 +178,7 @@ void loop() {
 
 **설명** : 초음파 센서(HC-SR04, TRIG 13 · ECHO 12)를 60ms 마다 쏘아 앞 거리를 잰다. **10cm 안이면** 자동은 정지하고, 수동은 앞으로 가는 명령(`g l r`)만 막는다 (후진·제자리 회전은 됨). 5번 연속 안 보이면 다시 출발.
 
-**코드** [`updateObstacle()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L249-L260) :
+**코드** [`updateObstacle()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L251-L262) :
 ```cpp
 long duration = pulseIn(echoPin, HIGH, 12000);
 int mm = duration * 340L / 2000;                          // 왕복 시간 → 거리 (mm)
@@ -235,7 +235,7 @@ int left = baseSpeed() + (int)u, right = baseSpeed() - (int)u;              // �
 
 ![같은 analogWrite 에서 976.6Hz 와 122.5Hz 의 코일 전류 (MATLAB·Simulink)](img/pwm_coil_current.png)
 
-**코드** [`setup()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L126-L128) :
+**코드** [`setup()`](../arduino/motor_control_low_frequency/motor_control_low_frequency.ino#L127-L129) :
 ```cpp
 TIMSK1 = 0;              // 서보 라이브러리의 Timer1 인터럽트 끄기
 TCCR1A = _BV(WGM10);     // 8비트 위상 보정 PWM (삼각파)
