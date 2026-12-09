@@ -18,8 +18,10 @@ If the link drops, the car stops by itself, and while it drives on its own the p
 </p>
 
 <p align="center">
-<img src="docs/img/drive_20261209.gif" width="40%" alt="Auto driving: through the sharp turns of the centre maze into the outer loop">
-<br><sub>Auto driving (2026-12-09, version E, 3× speed): takes the sharp turns of the centre maze, then keeps lapping the outer loop</sub>
+<img src="docs/img/drive_20261209_manual.gif" width="30%" alt="Manual: driving with the Gulno phone app">
+<img src="docs/img/drive_20261209_maze.gif" width="30%" alt="Auto: out of the sharp turns of the centre maze">
+<img src="docs/img/drive_20261209_straight.gif" width="30%" alt="Auto: the outer loop with no weaving">
+<br><sub>2026-12-09, version E (sped up): ① manual driving with the phone app · ② auto, out of the centre maze's sharp turns · ③ the outer loop with no side-to-side weaving (KP 40 / KD 28)</sub>
 </p>
 
 - Folders: **`arduino/`** = code uploaded to the UNO (the car) with the Arduino IDE. The camera (ESP32, PlatformIO) lives in **`esp32/`** on the branch `extra/esp32cam`.

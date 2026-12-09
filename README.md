@@ -18,8 +18,10 @@ PID 라인트레이서 + 저주파 PWM 주행 + 블루투스 수동 / 자동 전
 </p>
 
 <p align="center">
-<img src="docs/img/drive_20261209.gif" width="40%" alt="자동 주행 : 가운데 미로 급곡선을 돌아 바깥 루프로">
-<br><sub>자동 주행 (2026-12-09, 버전 E, 3배속) : 가운데 미로의 급곡선을 꺾고 바깥 루프로 나가 계속 돈다</sub>
+<img src="docs/img/drive_20261209_manual.gif" width="30%" alt="수동 조종 : 폰 앱 굴노로 조종">
+<img src="docs/img/drive_20261209_maze.gif" width="30%" alt="자동 주행 : 가운데 미로 급곡선을 돌아 나옴">
+<img src="docs/img/drive_20261209_straight.gif" width="30%" alt="자동 주행 : 바깥 루프를 흔들림 없이">
+<br><sub>2026-12-09 버전 E (빠르게 재생) : ① 폰 앱으로 수동 조종 · ② 자동으로 가운데 미로의 급곡선을 빠져나옴 · ③ 바깥 루프를 좌우 흔들림 없이 (KP 40 / KD 28)</sub>
 </p>
 
 - 폴더 : **`arduino/`** = Arduino IDE 로 UNO(차)에 올리는 코드. 카메라(ESP32, PlatformIO)는 브랜치 `extra/esp32cam` 의 **`esp32/`** 에 있다.
