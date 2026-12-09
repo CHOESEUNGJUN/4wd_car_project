@@ -17,6 +17,11 @@ If the link drops, the car stops by itself, and while it drives on its own the p
 <br><sub>The finished car (2026-11-18): front · side · rear · HC-06 Bluetooth</sub>
 </p>
 
+<p align="center">
+<img src="docs/img/drive_20261209.gif" width="40%" alt="Auto driving: through the sharp turns of the centre maze into the outer loop">
+<br><sub>Auto driving (2026-12-09, version E, 3× speed): takes the sharp turns of the centre maze, then keeps lapping the outer loop</sub>
+</p>
+
 - Folders: **`arduino/`** = code uploaded to the UNO (the car) with the Arduino IDE. The camera (ESP32, PlatformIO) lives in **`esp32/`** on the branch `extra/esp32cam`.
 - Car code: **default is `arduino/motor_control_low_frequency/` (version E = PID + low-frequency PWM)**. Version C (`team2_bt_pid`) is kept for the lecture deck's original wiring (why the pins differ: [2-1](#2-1-why-low-frequency-moves-the-pins)). First finished build: [release 1.0, PID version](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/v1.0) (includes the app APK).
 - Lecture deck: team 2 in the course deck (`minicar_lecture_deck_all_teams_v5.pdf`, pages 34–48) — not in the repository for copyright reasons ([license](#license-and-copyright))
@@ -40,7 +45,7 @@ If the link drops, the car stops by itself, and while it drives on its own the p
 |---|---|
 | Goal | Follow a black line autonomously with PID + Bluetooth manual / auto switch |
 | What we built | Version C (PID) → **version E** (PID + low-frequency PWM 122.5 Hz, PID and speeds tuned for it), 3 apps (Android, iPhone, web), link-loss and obstacle safety |
-| Result | **Passed the track** (2026-11-16 versions C and E; low-frequency values tuned 2026-11-23) |
+| Result | **Passed the track** (2026-11-16 versions C and E; low-frequency values tuned 2026-11-23; 2026-12-09 sharp-turn fix and KP 40 / KD 28, full run from the centre maze) |
 | Details | [ch. 4 PID](#4-core-technique-pid-line-following), [ch. 5 low frequency](#5-what-we-changed-and-why-high--low-frequency-pwm), [`docs/PWM.en.md`](docs/PWM.en.md), [PWM measurement](docs/REPORT_20261205.en.md), [`docs/CODE.en.md`](docs/CODE.en.md) |
 
 **The extra assignment (ESP32-CAM traffic lights and stop signs)** lives on branch [`extra/esp32cam`](https://github.com/CHOESEUNGJUN/4wd_car_project/tree/extra/esp32cam) (chapter 9).

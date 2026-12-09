@@ -17,6 +17,11 @@ PID 라인트레이서 + 저주파 PWM 주행 + 블루투스 수동 / 자동 전
 <br><sub>완성 차량 (2026-11-18) : 앞 · 옆 · 뒤 · HC-06 블루투스</sub>
 </p>
 
+<p align="center">
+<img src="docs/img/drive_20261209.gif" width="40%" alt="자동 주행 : 가운데 미로 급곡선을 돌아 바깥 루프로">
+<br><sub>자동 주행 (2026-12-09, 버전 E, 3배속) : 가운데 미로의 급곡선을 꺾고 바깥 루프로 나가 계속 돈다</sub>
+</p>
+
 - 폴더 : **`arduino/`** = Arduino IDE 로 UNO(차)에 올리는 코드. 카메라(ESP32, PlatformIO)는 브랜치 `extra/esp32cam` 의 **`esp32/`** 에 있다.
 - 차량 코드 : **기본은 `arduino/motor_control_low_frequency/` (버전 E = PID + 저주파 PWM)**. 버전 C(`team2_bt_pid`)는 교안 원래 배선용으로 남겨 둠 (핀이 왜 다른지 [2-1](#2-1-저주파는-왜-핀을-바꾸나)). 첫 완성 버전은 [릴리스 1.0 PID 버전](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/v1.0) (앱 APK 포함).
 - 교안 : 수업 교안 (`minicar_lecture_deck_all_teams_v5.pdf`) 의 2팀 (34\~48쪽) — 저작권 때문에 저장소에는 없음 ([라이선스](#라이선스--저작권))
@@ -40,7 +45,7 @@ PID 라인트레이서 + 저주파 PWM 주행 + 블루투스 수동 / 자동 전
 |---|---|
 | 목표 | PID 로 검은 선을 따라가는 자율주행 + 블루투스 수동 / 자동 전환 |
 | 만든 것 | 버전 C (PID) → **버전 E** (PID + 저주파 PWM 122.5Hz, 저주파에 맞춘 PID·속도), 앱 3종 (안드로이드·아이폰·웹), 끊김·장애물 안전장치 |
-| 결과 | **트랙 통과** (2026-11-16 버전 C·E, 2026-11-23 저주파 값 맞춤) |
+| 결과 | **트랙 통과** (2026-11-16 버전 C·E, 2026-11-23 저주파 값 맞춤, 2026-12-09 급곡선 수정·KP 40 / KD 28 로 미로부터 완주) |
 | 자세히 | [4장 PID](#4-핵심-기술--pid-라인-추종), [5장 저주파](#5-무엇을-왜-바꿨나--고주파--저주파-주행), [`docs/PWM.md`](docs/PWM.md), [PWM 실측](docs/REPORT_20261205.md), [`docs/CODE.md`](docs/CODE.md) |
 
 **추가 과제 (ESP32-CAM 신호등·정지 표지판)** 는 브랜치 [`extra/esp32cam`](https://github.com/CHOESEUNGJUN/4wd_car_project/tree/extra/esp32cam) 에 따로 있다 (9장).
