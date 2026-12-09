@@ -83,6 +83,10 @@ driveManualLR(constrain(left, 0, 255), constrain(right, 0, 255));
 ```
 **Stability**: KP 51 → 30, KD 25, BASE 90 (tuned for low frequency, 2026-11-23) reduced weaving on straights; on 2026-12-09 the track tuning moved to KP 40, KD 28, which drives straight with no weaving. More in README chapter 4 and [`PID.md`](PID.md) (Korean).
 
+**Sharp turns and 90° corners (2026-12-09)**: when the line is lost, the code first drives on for 0.5 s with a gentle correction; in the sharp turns of the centre maze on the puzzle-mat track the car went straight off the line in that time. If a side sensor saw the line, or all three were black, just before the line was lost, the car now skips that correction and turns at once (`lostAtCorner`). High-frequency version C gets stuck on the joints of this track (too little force at low speed), so the car runs low-frequency E.
+
+<p align="center"><img src="img/drive_20261209_maze.gif" width="30%" alt="Out of the maze's sharp turns"> <img src="img/drive_20261209_straight.gif" width="30%" alt="Outer loop with no weaving"><br><sub>2026-12-09, version E (sped up): out of the maze's sharp turns · the outer loop with no weaving (KP 40 / KD 28)</sub></p>
+
 ---
 
 ## 4. Parsing Bluetooth commands

@@ -3,6 +3,8 @@
 다음 실험 때 위에서부터 차례로. 끝나면 `[x]` 로 바꾸고 커밋.
 **통과** : 차 **버전 C** (`team2_bt_pid`, PID) 와 **버전 E 저주파** (`motor_control_low_frequency`, 122.5Hz) 트랙 주행 (2026-11-16), 카메라를 단 **버전 D** (`motor_control_low_frequency_cam`) 트랙 주행 : 빨간불·초록불·정지 표지판 모두 반응 (2026-11-18, [최종 보고서](REPORT_20261116.md)). 릴리스 [V1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-esp32-car-control-v1.0).
 
+**2026-12-09** : 퍼즐 매트 트랙에서 버전 E 가 가운데 미로의 급곡선을 빠져나와 바깥 루프 완주 (급곡선 수정 + KP 40 / KD 28, README GIF). 버전 C 는 이 트랙 이음새에 걸려 멈춤.
+
 ## 1. 카메라 (브랜치 `extra/esp32cam`)
 
 시작 : `cd ~/4wd_car_project && git switch extra/esp32cam` → ESP32-CAM 을 MB 보드에 꽂고, 아이폰 핫스팟 켜기 (호환성 최대화).
