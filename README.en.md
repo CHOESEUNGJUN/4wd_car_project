@@ -30,7 +30,7 @@ If the link drops, the car stops by itself, and while it drives on its own the p
 - Protocol (team agreement): [`PROTOCOL.en.md`](PROTOCOL.en.md) — change this document first, and agree on it, before changing the communication code in the apps or sketches.
 - Extra project **ESP32-CAM camera** lives on the branch [`extra/esp32cam`](https://github.com/CHOESEUNGJUN/4wd_car_project/tree/extra/esp32cam) (chapter 9).
 - **What we changed in driving, and why: [chapter 5](#5-what-we-changed-and-why-high--low-frequency-pwm)** (high → low-frequency PWM, PID and speeds tuned for low frequency)
-- **Finished release: [4wd-car ESP32 Car Control V1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-esp32-car-control-v1.0)** (Arduino sketches, ESP32-CAM firmware, Android app, drive logs and videos, how-to) · **Final report: [`docs/REPORT_20261116.en.md`](docs/REPORT_20261116.en.md)**
+- **Latest release (this branch): [v1.2.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-low-frequency-pwm-pid-control-car-v1.2.0)** (2026-12-09 sharp-turn fix, KP 40 / KD 28, sketches zip, Android app) · with ESP32-CAM: **[4wd-car ESP32 Car Control V1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-esp32-car-control-v1.0)** (Arduino sketches, ESP32-CAM firmware, Android app, drive logs and videos, how-to) · **Final report: [`docs/REPORT_20261116.en.md`](docs/REPORT_20261116.en.md)**
 - Next steps: [`docs/NEXT.md`](docs/NEXT.md) (retune signal thresholds, test the Android app on a phone; Korean)
 
 | Version | Folder | Motor PWM | Camera | Status |
@@ -478,7 +478,7 @@ Version C appends error and correction: `ar,23,011,LINE,1,60`. PID values are se
 | Branch | [`extra/esp32cam`](https://github.com/CHOESEUNGJUN/4wd_car_project/tree/extra/esp32cam) · README : [Korean](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/README.md) · [English](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/README.en.md) |
 | Get it | `git clone -b extra/esp32cam https://github.com/CHOESEUNGJUN/4wd_car_project.git` |
 | Result | passed the track (2026-11-18): stop on red, slow on yellow, go on green, 3 s at a stop sign |
-| Release | [4wd-car ESP32 Car Control V1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-esp32-car-control-v1.0) |
+| Release | [v1.2.0 (main)](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-low-frequency-pwm-pid-control-car-v1.2.0) · [4wd-car ESP32 Car Control V1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-esp32-car-control-v1.0) |
 
 ---
 

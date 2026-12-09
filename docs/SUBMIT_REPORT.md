@@ -386,7 +386,7 @@ flowchart TD
 | 트러블슈팅 3건 이상 | 4장 (5건) + 11-16 보고서 7-1 (21건) | 완료 |
 | 계획 대비·위험 | 5장 | 계획 칸 【채울 것】 |
 | 동작 | 주행 로그 3개, GIF, 화면 녹화 3개, 12-09 트랙 주행 영상 3개 ([README GIF 3개](../README.md)) | 완료 (원본 영상은 저장소 밖) |
-| 코드 배포 | 릴리스 [v1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/v1.0) (C) · [1.0.1](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-low-frequency-pwm-pid-control-car-v1.0.1) (E) · [**1.1.0 최종**](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-low-frequency-pwm-pid-control-car-v1.1.0) · [ESP32 V1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-esp32-car-control-v1.0) | 완료 |
+| 코드 배포 | 릴리스 [v1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/v1.0) (C) · [1.0.1](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-low-frequency-pwm-pid-control-car-v1.0.1) (E) · [1.1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-low-frequency-pwm-pid-control-car-v1.1.0) · [**1.2.0 최신**](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-low-frequency-pwm-pid-control-car-v1.2.0) (12-09) · [ESP32 V1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-esp32-car-control-v1.0) | 완료 |
 | 문서 | README (한·영), PID, PWM, CODE, PROTOCOL, 보고서 11-09 · 11-16 · 12-05 | 완료 |
 
 ---

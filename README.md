@@ -30,7 +30,7 @@ PID 라인트레이서 + 저주파 PWM 주행 + 블루투스 수동 / 자동 전
 - 통신 프로토콜 (팀 합의 문서) : [`PROTOCOL.md`](PROTOCOL.md) — 앱이나 스케치의 통신 부분을 고치기 전에 먼저 이 문서를 바꾸고 합의한다.
 - 추가 프로젝트 **ESP32-CAM 카메라** 는 브랜치 [`extra/esp32cam`](https://github.com/CHOESEUNGJUN/4wd_car_project/tree/extra/esp32cam) 에 따로 있다 (9장).
 - **주행 방식을 무엇을, 왜 바꿨는지 : [5장](#5-무엇을-왜-바꿨나--고주파--저주파-주행)** (고주파 → 저주파 PWM, 저주파에 맞춘 PID·속도)
-- **완성 릴리스 : [4wd-car ESP32 Car Control V1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-esp32-car-control-v1.0)** (아두이노 스케치, ESP32-CAM 펌웨어, 안드로이드 앱, 주행 기록·영상, 사용법) · **최종 보고서 : [`docs/REPORT_20261116.md`](docs/REPORT_20261116.md)**
+- **최신 릴리스 (이 브랜치) : [v1.2.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-low-frequency-pwm-pid-control-car-v1.2.0)** (2026-12-09 급곡선 수정·KP 40 / KD 28, 스케치 zip, 안드로이드 앱) · ESP32-CAM 포함 : **[4wd-car ESP32 Car Control V1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-esp32-car-control-v1.0)** (아두이노 스케치, ESP32-CAM 펌웨어, 안드로이드 앱, 주행 기록·영상, 사용법) · **최종 보고서 : [`docs/REPORT_20261116.md`](docs/REPORT_20261116.md)**
 - 다음에 할 일 : [`docs/NEXT.md`](docs/NEXT.md) (신호 기준 다시 맞추기, 안드로이드 앱 폰 시험)
 
 | 버전 | 폴더 | 모터 PWM | 카메라 | 상태 |
@@ -474,7 +474,7 @@ ESP32-CAM 이 신호등·정지 표지판을 보고 차가 따르는 **버전 D*
 | 브랜치 | [`extra/esp32cam`](https://github.com/CHOESEUNGJUN/4wd_car_project/tree/extra/esp32cam) · README : [한국어](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/README.md) · [English](https://github.com/CHOESEUNGJUN/4wd_car_project/blob/extra/esp32cam/README.en.md) |
 | 받기 | `git clone -b extra/esp32cam https://github.com/CHOESEUNGJUN/4wd_car_project.git` |
 | 결과 | 트랙 통과 (2026-11-18) : 빨간불 정지, 노랑 서행, 초록불 출발, 정지 표지판 3초 정지 |
-| 릴리스 | [4wd-car ESP32 Car Control V1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-esp32-car-control-v1.0) |
+| 릴리스 | [v1.2.0 (main)](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-low-frequency-pwm-pid-control-car-v1.2.0) · [4wd-car ESP32 Car Control V1.0](https://github.com/CHOESEUNGJUN/4wd_car_project/releases/tag/4wd-car-esp32-car-control-v1.0) |
 
 ---
 
